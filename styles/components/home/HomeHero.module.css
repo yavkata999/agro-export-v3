@@ -209,3 +209,9 @@
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
+
+.buttonPrimary, .buttonGhost { min-height: 3.75rem; text-align: center; }
+@media (max-width: 639px) {
+  .hero { padding-block: 3rem; }
+  .heroTitle { overflow-wrap: anywhere; font-size: clamp(1.6rem, 7.3vw, 2.4rem); }
+}

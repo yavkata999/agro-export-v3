@@ -4,8 +4,6 @@ export const categories: Category[] = [
   {
     slug: "torfeni-substrati",
     name: "Торфени субстрати Durpeta",
-    rootPath: "/produkti/torfeni-substrati",
-    productsPath: "/produkti/torfeni-substrati",
     shortDescription:
       "Професионални и хоби торфени субстрати Durpeta – за разсад, контейнери и домашни растения.",
     longDescription:
@@ -27,13 +25,11 @@ export const categories: Category[] = [
   {
     slug: "trevni-smesi",
     name: "Тревни смеси GlobalGrass",
-    rootPath: "/produkti/trevni-smesi",
-    productsPath: "/produkti/trevni-smesi",
     shortDescription:
       "Професионални тревни смеси GlobalGrass за паркове, спортни терени, сухи и сенчести зони.",
     longDescription:
       "Открийте професионалните решения за озеленяване на GlobalGrass. Нашето портфолио покрива всяко предизвикателство на терена – от сухоустойчиви и сенколюбиви смеси за паркове и частни дворове, до специализирани серии за спортни стадиони с висока натовареност. Предлагаме и иновативни продукти за бърза рекултивация (ремонт на трева) и семена с влагозадържащо покритие за гарантиран резултат.",
-    seoTitle: "Професионални тревни смеси GlobalGrass – Спорт, Парк и Сянка",
+    seoTitle: "Тревни смеси GlobalGrass – Спорт, Парк и Сянка",
     seoDescription:
       "Професионални тревни смеси GlobalGrass за паркове, спортни терени, сухи и сенчести зони. Внос и дистрибуция.",
     keywords: [
@@ -50,8 +46,6 @@ export const categories: Category[] = [
   {
     slug: "saksii-i-kontejneri-soparco",
     name: "Саксии и контейнери Soparco",
-    rootPath: "/produkti/saksii-i-kontejneri-soparco",
-    productsPath: "/produkti/saksii-i-kontejneri-soparco",
     shortDescription:
       "Каталог с професионални саксии DUO, висящи контейнери и фиксатори Soparco (Франция).",
     longDescription:
@@ -72,13 +66,11 @@ export const categories: Category[] = [
   {
     slug: "rabotni-saksii-i-kontejneri",
     name: "Работни саксии и контейнери",
-    rootPath: "/produkti/rabotni-saksii-i-kontejneri",
-    productsPath: "/produkti/rabotni-saksii-i-kontejneri",
     shortDescription:
       "Каталог с работни саксии и контейнери – кръгли, квадратни и висящи модели за професионални разсадници.",
     longDescription:
       "Оптимизирайте разходите за производство без компромис с качеството. Предлагаме пълна гама турски работни саксии, утвърдени като стандарт за издръжливост и функционалност в оранжериите. Асортиментът включва кръгли и квадратни контейнери с UV защита за многогодишна употреба, висящи кошници за ампелни цветя и широки паници за хризантеми. Всички модели са с подсилен ръб и оптимизирано дъно за перфектен дренаж.",
-    seoTitle: "Турски работни саксии и контейнери – Кръгли, Квадратни и Висящи",
+    seoTitle: "Турски работни саксии и контейнери на едро",
     seoDescription:
       "Работни саксии и контейнери с UV защита. Кръгли, квадратни, паници и висящи модели. Турско производство с високо качество за професионални оранжерии.",
     keywords: [
@@ -94,8 +86,6 @@ export const categories: Category[] = [
   {
     slug: "formi-za-razsad-turcziya",
     name: "Форми за разсад (Турция)",
-    rootPath: "/produkti/formi-za-razsad-turcziya",
-    productsPath: "/produkti/formi-za-razsad-turcziya",
     shortDescription:
       "Каталог с турски табли за разсад – квадратни, кръгли, дълбоки и разделящи се модели.",
     longDescription:
@@ -115,13 +105,11 @@ export const categories: Category[] = [
   {
     slug: "formi-za-razsad",
     name: "Форми за разсад и подложки",
-    rootPath: "/produkti/formi-za-razsad",
-    productsPath: "/produkti/formi-za-razsad",
     shortDescription:
       "Каталог с пластмасови табли за разсад и подложки за долно поливане – различни дълбочини и брой гнезда.",
     longDescription:
       "Оптимизирайте производството си с нашата селекция от професионални табли за разсад. Покриваме пълния спектър от нужди – от табли с 4 до 10 гнезда за пазарна реализация на готов разсад (тиквички, краставици, цветя), до индустриални форми с 288 и 512 микро-клетки за автоматизирано засяване. Налични са модели с квадратни и кръгли гнезда, както и специализирани дълбоки форми за силна коренова система.",
-    seoTitle: "Професионални табли за разсад и подложки – от 4 до 512 гнезда",
+    seoTitle: "Табли за разсад и подложки – от 4 до 512 гнезда",
     seoDescription:
       "Професионални пластмасови табли и подложки за разсад. Квадратни и кръгли гнезда, модели за автоматизирано засяване и пазарна реализация.",
     keywords: [
@@ -136,8 +124,6 @@ export const categories: Category[] = [
   {
     slug: "mrezhi-i-folia",
     name: "Мрежи и фолиа",
-    rootPath: "/produkti/mrezhi-i-folia",
-    productsPath: "/produkti/mrezhi-i-folia",
     shortDescription:
       "Професионални мрежи за земеделието: почвопокривно фолио против плевели, засенчващи мрежи и защита от птици.",
     longDescription:
@@ -158,8 +144,6 @@ export const categories: Category[] = [
   {
     slug: "perlit-i-vermikulit",
     name: "Перлит и вермикулит",
-    rootPath: "/produkti/perlit-i-vermikulit",
-    productsPath: "/produkti/perlit-i-vermikulit",
     shortDescription:
       "Висококачествен гръцки агроперлит и вермикулит за професионално земеделие.",
     longDescription:
@@ -180,13 +164,11 @@ export const categories: Category[] = [
   {
     slug: "gradinski-produkti",
     name: "Градински продукти Florovit, Azofoska",
-    rootPath: "/produkti/gradinski-produkti",
-    productsPath: "/produkti/gradinski-produkti",
     shortDescription:
       "Каталог с професионални торове Florovit и Azofoska, препарати и подобрители на почвата за максимален добив.",
     longDescription:
       "Осигурете здраве и висок добив за всяка култура с нашата селекция от специализирани торове и подобрители. Предлагаме доказаните решения на Florovit и Azofoska – от мощни комбинирани торове за зеленчуци и овошки, до специфични продукти за подкисляване на почвата, борба с мъха в тревата и възстановяване на иглолистни растения. Налични в икономични опаковки за професионална употреба.",
-    seoTitle: "Торове Florovit и Azofoska – Професионални Градински Продукти",
+    seoTitle: "Торове Florovit и Azofoska за градината",
     seoDescription:
       "Каталог с професионални торове Florovit и Azofoska, препарати и подобрители на почвата. Решения за зеленчуци, овошки, тревни площи и иглолистни растения.",
     keywords: [

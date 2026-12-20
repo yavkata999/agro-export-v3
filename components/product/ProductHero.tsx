@@ -28,7 +28,7 @@ export function ProductHero({
 }: ProductHeroProps) {
   const galleryImages = useMemo(
     () => (images && images.length > 0 ? images : ["/placeholder.png"]),
-    [images]
+    [images],
   );
 
   const [activeIndex, setActiveIndex] = useState(0);
@@ -38,24 +38,24 @@ export function ProductHero({
   const showPrevious = () => {
     setIsZoomed(false);
     setActiveIndex((prev) =>
-      prev === 0 ? galleryImages.length - 1 : prev - 1
+      prev === 0 ? galleryImages.length - 1 : prev - 1,
     );
   };
 
   const showNext = () => {
     setIsZoomed(false);
     setActiveIndex((prev) =>
-      prev === galleryImages.length - 1 ? 0 : prev + 1
+      prev === galleryImages.length - 1 ? 0 : prev + 1,
     );
   };
 
   return (
     <section className={styles.heroSection}>
       <div className="container">
-        <div className={styles.heroCard}>
+        <div data-card="" className={styles.heroCard}>
           {/* LEFT: IMAGE GALLERY */}
           <div className={styles.imageWrapper}>
-            <div className={styles.imageSurface}>
+            <div data-control="" className={styles.imageSurface}>
               {galleryImages.length > 1 && (
                 <>
                   <button
@@ -94,13 +94,14 @@ export function ProductHero({
 
             {/* Thumbnail Strip */}
             {galleryImages.length > 1 && (
-              <div className={styles.thumbnailStrip}>
+              <div data-control="" className={styles.thumbnailStrip}>
                 {galleryImages.map((src, index) => (
                   <button
                     key={src + index}
                     type="button"
-                    className={`${styles.thumbnailButton} ${index === activeIndex ? styles.thumbnailButtonActive : ""
-                      }`}
+                    className={`${styles.thumbnailButton} ${
+                      index === activeIndex ? styles.thumbnailButtonActive : ""
+                    }`}
                     onClick={() => {
                       setActiveIndex(index);
                       setIsZoomed(false);
@@ -135,7 +136,16 @@ export function ProductHero({
                 {priceNote && (
                   <div className={styles.priceNote}>
                     {/* SVG info icon for a professional touch */}
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
                       <circle cx="12" cy="12" r="10"></circle>
                       <line x1="12" y1="16" x2="12" y2="12"></line>
                       <line x1="12" y1="8" x2="12.01" y2="8"></line>
@@ -164,6 +174,7 @@ export function ProductHero({
 
             <div className={styles.heroActions}>
               <Link
+                data-primary=""
                 className="button"
                 href={`/kontakti?product=${encodeURIComponent(productId)}`}
               >
@@ -201,8 +212,9 @@ export function ProductHero({
             </button>
 
             <div
-              className={`${styles.lightboxImageFrame} ${isZoomed ? styles.lightboxImageFrameZoomed : ""
-                }`}
+              className={`${styles.lightboxImageFrame} ${
+                isZoomed ? styles.lightboxImageFrameZoomed : ""
+              }`}
               onClick={() => setIsZoomed(!isZoomed)}
             >
               <Image

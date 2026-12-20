@@ -1,21 +1,15 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@lib/seo";
+import { Breadcrumbs, JsonLd } from "@components/shared/Breadcrumbs";
+import { origin } from "@content/site";
 import Link from "next/link";
 import { categories } from "@content/categories";
 import styles from "@styles/pages/ProduktiPage.module.css";
 
-// --- UPDATED METADATA ---
-export const metadata: Metadata = {
-  title: "Продуктов Каталог | Агро Експорт Импорт - Субстрати, Торове и Саксии",
-  description:
-    "Разгледайте пълната гама професионални решения за градинарството: торф, тревни смеси, торове и производствени консумативи. Внос и дистрибуция на едро.",
-  openGraph: {
-    title: "Продуктов Каталог | Агро Експорт Импорт",
-    description:
-      "Всичко за професионалния агробизнес. Субстрати Durpeta, тревни смеси GlobalGrass, торове Florovit и саксии Soparco.",
-    type: "website",
-    locale: "bg_BG",
-  },
-};
+export const metadata = pageMetadata(
+  "/produkti",
+  "Продуктов каталог | Градински стоки на едро",
+  "Разгледайте пълната гама професионални решения за градинарството: торф, тревни смеси, торове и производствени консумативи. Внос и дистрибуция на едро.",
+);
 
 /* --- ICONS --- */
 const Icons = {
@@ -158,89 +152,87 @@ export default function ProduktiPage() {
     "@type": "CollectionPage",
     name: "Продуктов Каталог - Агро Експорт Импорт",
     description: "Каталог с професионални продукти за градинарството.",
-    url: "https://agro-export.com/produkti",
+    url: `${origin}/produkti`,
     mainEntity: {
       "@type": "ItemList",
       itemListElement: categories.map((cat, index) => ({
         "@type": "ListItem",
         position: index + 1,
         name: cat.name,
-        url: `https://agro-export.com${
-          cat.rootPath ?? `/produkti/${cat.slug}`
-        }`,
+        url: `${origin}${`/produkti/${cat.slug}`}`,
       })),
     },
   };
 
   return (
-    <div className={styles.pageWrapper}>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+    <>
+      <Breadcrumbs path="/produkti" />
+      <div className={styles.pageWrapper}>
+        <JsonLd value={jsonLd} />
 
-      {/* HERO */}
-      <section className={styles.heroSection}>
-        <div className="container">
-          <div className={styles.heroContent}>
-            {/* Main Text */}
-            <div className={styles.heroMain}>
-              <h1 className={styles.heroTitle}>Продуктов Каталог</h1>
-              <p className={styles.heroText}>
-                Събрахме на едно място всичко необходимо за успешния сезон. От
-                доказани европейски субстрати и тревни смеси до специализирани
-                торове и производствени контейнери. Качество, което гарантира
-                растеж за вашия бизнес.
-              </p>
-            </div>
+        {/* HERO */}
+        <section className={styles.heroSection}>
+          <div className="container">
+            <div className={styles.heroContent}>
+              {/* Main Text */}
+              <div className={styles.heroMain}>
+                <h1 className={styles.heroTitle}>Продуктов Каталог</h1>
+                <p className={styles.heroText}>
+                  Събрахме на едно място всичко необходимо за успешния сезон. От
+                  доказани европейски субстрати и тревни смеси до специализирани
+                  торове и производствени контейнери. Качество, което гарантира
+                  растеж за вашия бизнес.
+                </p>
+              </div>
 
-            {/* Side Callout */}
-            <div className={styles.heroSide}>
-              <h2 className={styles.sideTitle}>
-                <Icons.Truck /> Поръчка на едро
-              </h2>
-              <p className={styles.sideText}>
-                Разгледайте асортимента и се свържете с нас за индивидуална
-                оферта и условия за дистрибуция. Доставяме до всяка точка на
-                страната.
-              </p>
+              {/* Side Callout */}
+              <div className={styles.heroSide}>
+                <h2 className={styles.sideTitle}>
+                  <Icons.Truck /> Поръчка на едро
+                </h2>
+                <p className={styles.sideText}>
+                  Разгледайте асортимента и се свържете с нас за индивидуална
+                  оферта и условия за дистрибуция. Доставяме до всяка точка на
+                  страната.
+                </p>
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* GRID */}
-      <section className={styles.gridSection}>
-        <div className="container">
-          <div className={styles.grid}>
-            {categories.map((category) => {
-              const href = category.rootPath ?? `/produkti/${category.slug}`;
-              const IconComponent = getCategoryIcon(category.slug);
+        {/* GRID */}
+        <section className={styles.gridSection}>
+          <div className="container">
+            <div className={styles.grid}>
+              {categories.map((category) => {
+                const href = `/produkti/${category.slug}`;
+                const IconComponent = getCategoryIcon(category.slug);
 
-              return (
-                <Link key={category.slug} href={href} className={styles.card}>
-                  <div className={styles.cardHeader}>
-                    <div className={styles.iconWrapper}>{IconComponent}</div>
-                    <div className={styles.cardArrow}>
-                      <Icons.ArrowRight />
+                return (
+                  <Link key={category.slug} href={href} className={styles.card}>
+                    <div className={styles.cardHeader}>
+                      <div className={styles.iconWrapper}>{IconComponent}</div>
+                      <div className={styles.cardArrow}>
+                        <Icons.ArrowRight />
+                      </div>
                     </div>
-                  </div>
 
-                  <h2 className={styles.cardTitle}>{category.name}</h2>
+                    <h2 className={styles.cardTitle}>{category.name}</h2>
 
-                  {category.shortDescription && (
-                    <p className={styles.cardDesc}>
-                      {category.shortDescription}
-                    </p>
-                  )}
+                    {category.shortDescription && (
+                      <p className={styles.cardDesc}>
+                        {category.shortDescription}
+                      </p>
+                    )}
 
-                  <div className={styles.cardMeta}>Виж продуктите</div>
-                </Link>
-              );
-            })}
+                    <div className={styles.cardMeta}>Виж продуктите</div>
+                  </Link>
+                );
+              })}
+            </div>
           </div>
-        </div>
-      </section>
-    </div>
+        </section>
+      </div>
+    </>
   );
 }

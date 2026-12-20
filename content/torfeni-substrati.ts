@@ -15,14 +15,7 @@ export const torfeniSegmentProfessional: TorfeniSegment = {
   ],
   ctaLabel: "Вижте професионалните смеси",
   ctaHref: "/produkti/torfeni-substrati/profesionalisti",
-  products: torfeniSubstratiProfesionalniProducts.map((product) => ({
-    id: product.id,
-    name: product.name,
-    description: product.shortDescription,
-    productId: product.id,
-    packaging: product.packaging || "По запитване",
-    features: product.features ? product.features.slice(0, 3) : [],
-  })),
+  products: torfeniSubstratiProfesionalniProducts,
 };
 
 export const torfeniSegmentHobby: TorfeniSegment = {
@@ -38,14 +31,7 @@ export const torfeniSegmentHobby: TorfeniSegment = {
   ],
   ctaLabel: "Разгледайте хоби асортимента",
   ctaHref: "/produkti/torfeni-substrati/hobi",
-  products: torfeniSubstratiHobiProducts.map((product) => ({
-    id: product.id,
-    name: product.name,
-    description: product.shortDescription,
-    productId: product.id,
-    packaging: product.packaging || "По запитване",
-    features: product.features ? product.features.slice(0, 3) : [],
-  })),
+  products: torfeniSubstratiHobiProducts,
 };
 
 export const torfeniFaq: TorfeniFaq[] = [

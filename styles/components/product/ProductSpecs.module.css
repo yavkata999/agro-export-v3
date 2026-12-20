@@ -131,3 +131,9 @@
 
 /* REMOVED: The manual dark mode override for borders. 
    Since you use var(--color-border) above, it updates automatically. */
+
+.container { padding-inline: 1.5rem; }
+@media (max-width: 639px) {
+  .header { text-align: left; }
+  .title { font-size: 1.55rem; }
+}

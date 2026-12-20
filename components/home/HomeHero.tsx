@@ -1,20 +1,6 @@
+import { HERO_STATS } from "@content/home";
 import Link from "next/link";
 import styles from "@styles/components/home/HomeHero.module.css";
-
-const HERO_STATS = [
-  {
-    value: "34+",
-    label: "години традиция",
-  },
-  {
-    value: "Стотици",
-    label: "активни артикули",
-  },
-  {
-    value: "100%",
-    label: "бизнес фокус",
-  },
-];
 
 export default function HomeHero() {
   return (

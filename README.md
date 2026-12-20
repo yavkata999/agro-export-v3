@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Agro Export Import • static catalogue
 
-## Getting Started
+Edit the Bulgarian content locally and upload a single ZIP to cPanel. Node runs on your computer during the build. The host serves HTML, JavaScript, CSS, fonts and navigation data. Product images still come from Cloudinary and linked documents remain on Google Drive.
 
-First, run the development server:
+## Returning after a few months
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+1. Use Node 24 LTS and npm. Open a terminal in the folder containing `package.json`.
+2. Run `npm ci` to install the versions recorded in `package-lock.json`. Keep the lockfile in Git. Review dependency updates separately from catalogue edits.
+3. Check the public settings below, then run `npm run dev` for a working preview. Open [localhost](http://localhost:3000). Stop it with Ctrl+C before releasing.
+4. Run `npm run release`. It runs lint, catalogue tests, the production build and exported HTML tests, then creates `release/agro-export-cpanel.zip`. Only upload the newly created archive after the command succeeds. A failed run can leave an older ZIP on disk.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Editing map
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| What | Where |
+| --- | --- |
+| Display and legal names, contact details, regions, hours, menu, domain and analytics | `content/site.ts` |
+| Category names, descriptions, keywords and search titles | `content/categories.ts` |
+| Products, packaging, images, prices and download links | `content/products/*.ts`, grouped by category |
+| Durpeta segments, highlights and FAQs | `content/torfeni-substrati.ts` |
+| Home statistics, directions and video teasers | `content/home.ts`, `content/directions.ts`, `content/videos.ts` |
+| Brand groups and company history | `content/brands.ts`, `content/about.ts` |
+| Page introductions and page-specific metadata | `app/<route>/page.tsx` and `components/home/` |
+| Privacy notice | `app/politika-za-zashtita-na-lichnite-danni/page.tsx` |
+| Canonicals, product titles, sharing images, offer logic | `lib/seo.ts` |
+| Shared colours and spacing, individual layouts | `styles/globals.css`, `styles/pages/`, `styles/components/` |
+| Old incoming URLs and server rules | `public/.htaccess` |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Review legal text and factual references in prose separately when changing the company name or address. The registered office and the warehouse have different addresses.
 
-## Learn More
+### Add a product
 
-To learn more about Next.js, take a look at the following resources:
+1. Copy a neighbouring object in the correct file under `content/products/`, including its comma. Keep the existing array and imports. The two Durpeta arrays feed different audience pages.
+2. Give the copy a unique, permanent `id` such as `nov-substrat-50l`. Keep the existing category slug. The URL is `/produkti/<category>/<id>`. Renaming either field changes inbound links.
+3. Fill in `name`, `brand`, `shortDescription` and at least one HTTPS image in `images`. The first image is used for cards and sharing. Test it in a private window. Use an accurate name for the H1 and image alt text.
+4. Keep the short description unique and below 160 characters. Product titles use the name and, when there is room, the brand. Add a unique `seoTitle` below 60 characters if needed. Use `longDescription` for full copy, `**bold**` for emphasis and `\n- ` or `\n• ` for list items. Optional arrays include `features`, `applications` and `downloads`.
+5. Enter the displayed unit price in `price`, for example `"3.84 евро с ДДС"`, and minimum quantities or tier terms in `priceNote`. Keep prices out of product descriptions. When the same amount appears in two pricing fields, reuse one constant like `lawnMin`. Leave price absent or use `"Цена: при запитване"` for a quotation. Check that the lowest price is actually available under the stated conditions. Product markup uses the displayed amount and preserves the price note. No availability or reviews are invented.
+6. Run `npm test` and preview the category, new product, image gallery and inquiry link. The existing category arrays feed the sitemap automatically. New product files require an import and spread in `content/products.ts`. If adding a category, also update `CategorySlug` in `content/types.ts` and the category list.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Email and consent
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Copy `.env.example` to `.env.local` **before building**. Every `NEXT_PUBLIC_*` value is visible in the exported files. Never put a private key, SMTP password or EmailJS access token there.
 
-## Deploy on Vercel
+- Set all three public EmailJS values for direct delivery. The earlier server-only variables are unused. In EmailJS, set the recipient to the office address in the template itself, allow the production domain and configure abuse protections. Review these settings before enabling delivery because the old Node rate limiter is gone. The template receives `from_name`, `from_email`, `company`, `phone`, `topic`, `message`, `reply_to`, `text_body` and `to_email`. Product inquiries include the product ID in the topic.
+- If any value is missing, the button opens the visitor’s email app with a draft. The visitor must send it. Devices without a configured mail app can use the visible phone number or email address. Test a genuine inquiry and verify receipt after deploying your configuration.
+- Set `NEXT_PUBLIC_GTM_ID` for Tag Manager. ShinyStat uses the account in `content/site.ts`. Both wait for acceptance. In a private window, decline and reload, then repeat with acceptance. Check requests and tags inside your GTM container. Delete the `cookie_consent` cookie to reset the choice.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Publish and roll back
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Back up the current document root, including its hidden `.htaccess`. In File Manager enable **Show Hidden Files**. Check any host-managed PHP, SSL or verification rules before replacing a live configuration. If an old cPanel Node app owns this domain, detach its mapping when switching to static hosting.
+2. Upload the ZIP to the domain's `public_html` and extract there. The archive root contains `index.html`, `.htaccess`, `_next/`, product pages, the custom 404, verification file, sitemap and robots. Keep Next’s `.txt` navigation files and asset directories. Preserve unrelated files and other domains. Remove the uploaded ZIP from public access.
+3. Apache needs per-directory overrides for rewrite, options and directory settings. The rules turn off MultiViews, indexes and DirectorySlash. They check a matching HTML file before a same-named folder. Hashed assets use a one-year cache and HTML revalidates. HTTPS is left to the host. A LiteSpeed host can implement compression and caching differently.
+4. Verify `/`, `/produkti`, `/produkti/`, `/trevni-smesi`, `/produkti/trevni-smesi/universal-grass`, `/kontakti?product=universal-grass` and a missing page. Check a hard reload and navigation via links. A missing page must return status 404. If deployment fails, restore the previous backup including its rules.
+5. For a local Apache vhost pointing at `out/` with `AllowOverride All`, run `npm run test:apache -- http://localhost:8080` using the actual port. This compares responses against your local export, including redirects. Run `npm run test:export` after a build to audit HTML separately.
+
+## After publishing
+
+- Check [robots.txt](https://agro-export.com/robots.txt) and submit [sitemap.xml](https://agro-export.com/sitemap.xml) in [Search Console](https://search.google.com/search-console). Inspect a changed URL and check Google's selected canonical.
+- Use the [Rich Results Test](https://search.google.com/test/rich-results) on the home page, a category, a priced product and a quotation-only product. Check EUR amounts, VAT and quantity conditions against what buyers see.
+- Review [organization](https://developers.google.com/search/docs/appearance/structured-data/organization), [breadcrumb](https://developers.google.com/search/docs/appearance/structured-data/breadcrumb) and [product snippet](https://developers.google.com/search/docs/appearance/structured-data/product-snippet) guidance when editing markup.
+- Verify contact details in Google Business Profile. Add original product or warehouse photos when available. Ask suppliers to link to the matching category from their distributor pages.

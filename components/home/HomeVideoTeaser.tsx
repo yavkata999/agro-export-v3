@@ -1,3 +1,4 @@
+import { VIDEOS } from "@content/videos";
 import Link from "next/link";
 import styles from "@styles/components/home/HomeVideoTeaser.module.css";
 
@@ -51,44 +52,6 @@ const Icons = {
     </svg>
   ),
 };
-
-type VideoItem = {
-  slug: string;
-  title: string;
-  description: string;
-  status: "soon" | "live";
-  category: string;
-  duration?: string;
-};
-
-const VIDEOS: VideoItem[] = [
-  {
-    slug: "/video/izbor-na-trevna-smes",
-    title: "Как да изберем подходяща тревна смес GlobalGrass",
-    description:
-      "Ръководство за избор според натоварването – двор, спортен терен или парк.",
-    status: "soon",
-    category: "Тревни смеси",
-    duration: "10 мин",
-  },
-  {
-    slug: "/video/torfeni-substrati-durpeta",
-    title: "Тънкости при работа с професионални субстрати",
-    description:
-      "Практически съвети за поливане, торене и пикиране за максимален добив.",
-    status: "soon",
-    category: "Торфени субстрати",
-    duration: "12 мин",
-  },
-  {
-    slug: "/video/organizacia-na-proizvodstvoto",
-    title: "Оптимизация на производството със саксии",
-    description: "Преглед на логистични решения за разсадници и оранжерии.",
-    status: "soon",
-    category: "Саксии",
-    duration: "15 мин",
-  },
-];
 
 export default function HomeVideoTeaser() {
   return (

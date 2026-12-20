@@ -79,14 +79,6 @@
   transform: translateY(1px);
 }
 
-/* --- PULSE ANIMATION CLASS --- */
-/* This class is added conditionally via React */
-.pulse {
-  animation: gentlePulse 2s infinite;
-  /* FIX: Use dynamic variable instead of hardcoded dark green */
-  box-shadow: 0 0 0 0 var(--color-primary);
-}
-
 .buttonDecline {
   background-color: transparent;
   color: var(--color-text);
@@ -115,20 +107,7 @@
   }
 }
 
-@keyframes gentlePulse {
-  0% {
-    transform: scale(1);
-    /* FIX: Use dynamic variable. Note: Alpha fading is hard with simple vars, 
-       so we rely on the spread expansion (10px) to dissipate it visually. */
-    box-shadow: 0 0 0 0 var(--color-primary);
-  }
-  70% {
-    transform: scale(1.05);
-    /* Fade out by expanding shadow to transparency */
-    box-shadow: 0 0 0 10px transparent;
-  }
-  100% {
-    transform: scale(1);
-    box-shadow: 0 0 0 0 transparent;
-  }
+.banner { max-height: 80dvh; overflow-y: auto; }
+@media (max-width: 380px) {
+  .buttonAccept, .buttonDecline { padding-inline: .85rem; }
 }

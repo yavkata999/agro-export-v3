@@ -13,8 +13,6 @@ export type CategorySlug =
 export type Category = {
   slug: CategorySlug;
   name: string;
-  rootPath: string;
-  productsPath: string;
   shortDescription: string;
   longDescription?: string;
   seoTitle: string;
@@ -33,6 +31,7 @@ export type Product = {
   category: CategorySlug;
   name: string;
   brand: string;
+  seoTitle?: string;
   shortDescription: string;
   longDescription?: string;
   packaging?: string;
@@ -45,15 +44,6 @@ export type Product = {
 };
 
 // --- TORFENI SUBSTRATI (Landing Page) ---
-export type TorfeniSegmentProduct = {
-  id: string;
-  name: string;
-  description: string;
-  productId: string;
-  packaging?: string;
-  features?: string[];
-};
-
 export type TorfeniSegment = {
   slug: string;
   title: string;
@@ -62,7 +52,7 @@ export type TorfeniSegment = {
   highlights: string[];
   ctaLabel: string;
   ctaHref: string;
-  products: TorfeniSegmentProduct[];
+  products: Product[];
 };
 
 export type TorfeniFaq = {

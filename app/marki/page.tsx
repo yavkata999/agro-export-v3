@@ -1,20 +1,21 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@lib/seo";
+import { Breadcrumbs, JsonLd } from "@components/shared/Breadcrumbs";
+import {
+  HERO_FEATURES,
+  STATS,
+  BRAND_CLUSTERS,
+  GUARANTEES,
+  PROCESS,
+} from "@content/brands";
+import { createElement } from "react";
 import Link from "next/link";
 import styles from "@styles/pages/MarkiPage.module.css";
 
-// --- UPDATED METADATA ---
-export const metadata: Metadata = {
-  title: "Марки и Партньори | Агро Експорт Импорт ООД",
-  description:
-    "Официален вносител на Durpeta, Soparco, GlobalGrass и Florovit за България. Разгледайте нашето портфолио от професионални торфове, саксии и торове.",
-  openGraph: {
-    title: "Марки и Партньори | Агро Експорт Импорт",
-    description:
-      "Директен внос от водещи европейски производители. Гарантирано качество за вашия бизнес.",
-    type: "website",
-    locale: "bg_BG",
-  },
-};
+export const metadata = pageMetadata(
+  "/marki",
+  "Марки и партньори | Агро Експорт Импорт ООД",
+  "Официален вносител на Durpeta, Soparco, GlobalGrass и Florovit за България. Разгледайте нашето портфолио от професионални торфове, саксии и торове.",
+);
 
 /* --- ICONS (Zero Deps) --- */
 const Icons = {
@@ -124,284 +125,190 @@ const Icons = {
   ),
 };
 
-const HERO_FEATURES = [
-  {
-    icon: Icons.Award,
-    title: "Качество без компромис",
-    text: "Работим само с доказани европейски производители, гарантиращи постоянство във всяка партида.",
-  },
-  {
-    icon: Icons.Shield,
-    title: "Сигурност на доставките",
-    text: "Планираме складови наличности месеци напред, за да сте спокойни през активния сезон.",
-  },
-  {
-    icon: Icons.TrendingUp,
-    title: "Маркетинг и Обучение",
-    text: "Не просто доставяме палети – ние обучаваме вашия екип и осигуряваме рекламни материали.",
-  },
-];
-
-const STATS = [
-  { value: "6+", label: "Ексклузивни бранда" },
-  { value: "Стотици", label: "активни артикули" }, // Confirmed plural
-  { value: "100%", label: "Гарантиран произход" },
-];
-
-const BRAND_CLUSTERS = [
-  {
-    title: "Субстрати и подобрители",
-    icon: Icons.Leaf,
-    description: "Основата на успеха. Професионални решения за разсадници.",
-    brands: [
-      {
-        name: "Durpeta",
-        origin: "Литва",
-        description:
-          "Лидер в добива на торф. Професионални субстрати с прецизни рецепти за всяка култура.",
-      },
-      {
-        name: "Гръцки агроперлит",
-        origin: "Гърция",
-        description:
-          "Висококачествен гръцки перлит за подобряване на аерацията и дренажа.",
-      },
-    ],
-  },
-  {
-    title: "Торове и тревни смеси",
-    icon: Icons.Droplet,
-    description: "Цялостни решения за подхранване и професионално озеленяване.",
-    brands: [
-      {
-        name: "Florovit & Azofoska",
-        origin: "Полша",
-        description:
-          "Полският стандарт за качество. Комплексни торове за всяка фаза на растеж.",
-      },
-      {
-        name: "GlobalGrass",
-        origin: "Полша",
-        description:
-          "Премиум тревни смески за паркове, спортни терени и частни градини.",
-      },
-    ],
-  },
-  {
-    title: "Саксии и производство",
-    icon: Icons.Box,
-    description:
-      "Всичко необходимо за модерната оранжерия – от табли до контейнери.",
-    brands: [
-      {
-        name: "Soparco",
-        origin: "Франция",
-        description:
-          "Френски иновации в пластмасовите саксии. Лидер в контейнерите за разсадници.",
-      },
-      {
-        name: "Турски саксии",
-        origin: "Турция",
-        description:
-          "Баланс между качество и цена. Надеждни работни саксии за масово производство.",
-      },
-    ],
-  },
-];
-
-const GUARANTEES = [
-  "Приоритетно зареждане за лоялни партньори по време на пиковия сезон.",
-  "Консултация при избора на асортимент спрямо вашия регион и клиенти.",
-  "Техническа документация и сертификати за всички продукти.",
-  "Гъвкави схеми на доставка и логистична подкрепа.",
-];
-
-const PROCESS = [
-  {
-    title: "Анализ на нуждите",
-    description:
-      "Разглеждаме вашия бизнес модел, за да предложим най-подходящия микс от марки.",
-  },
-  {
-    title: "Тестване и мостри",
-    description:
-      "Възможност за поръчка на малки количества, за да се уверите в качеството.",
-  },
-  {
-    title: "Дългосрочно партньорство",
-    description:
-      "Планиране на заявките, маркетингова подкрепа и регулярни посещения.",
-  },
-];
-
 export default function BrandsPage() {
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "WholesaleStore",
-    name: "Агро Експорт Импорт ООД",
+    "@type": "CollectionPage",
+    name: "Марки и партньори",
     description: "Официален вносител на водещи европейски марки.",
-    brand: [
-      { "@type": "Brand", name: "Durpeta" },
-      { "@type": "Brand", name: "Soparco" },
-      { "@type": "Brand", name: "GlobalGrass" },
-      { "@type": "Brand", name: "Florovit" },
-    ],
+    about: BRAND_CLUSTERS.flatMap((cluster) =>
+      cluster.brands.map((brand) => ({ "@type": "Thing", name: brand.name })),
+    ),
   };
 
   return (
-    <div className={styles.page}>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+    <>
+      <Breadcrumbs path="/marki" />
+      <div className={styles.page}>
+        <JsonLd value={jsonLd} />
 
-      {/* HERO SECTION */}
-      <section className={styles.heroSection}>
-        <div className="container">
-          <div className={styles.heroContent}>
-            <span className={styles.eyebrow}>
-              <Icons.Shield /> Европейско качество
-            </span>
-            <h1 className={styles.title}>Марки, които изграждат репутация</h1>
-            <p className={styles.lead}>
-              Вашият успех зависи от продуктите, които предлагате. Като
-              официален вносител, ние ви даваме директен достъп до най-доброто
-              от Европа.
-            </p>
+        {/* HERO SECTION */}
+        <section className={styles.heroSection}>
+          <div className="container">
+            <div className={styles.heroContent}>
+              <span className={styles.eyebrow}>
+                <Icons.Shield /> Европейско качество
+              </span>
+              <h1 className={styles.title}>Марки, които изграждат репутация</h1>
+              <p className={styles.lead}>
+                Вашият успех зависи от продуктите, които предлагате. Като
+                официален вносител, ние ви даваме директен достъп до най-доброто
+                от Европа.
+              </p>
 
-            <div className={styles.heroHighlights}>
-              {HERO_FEATURES.map((feature, idx) => (
-                <div key={idx} className={styles.highlightItem}>
-                  <div className={styles.highlightIcon}>
-                    <feature.icon />
+              <div className={styles.heroHighlights}>
+                {HERO_FEATURES.map((feature, idx) => (
+                  <div key={idx} className={styles.highlightItem}>
+                    <div className={styles.highlightIcon}>
+                      {createElement(Icons[feature.icon])}
+                    </div>
+                    <p className={styles.highlightTitle}>{feature.title}</p>
+                    <p className={styles.highlightText}>{feature.text}</p>
                   </div>
-                  <p className={styles.highlightTitle}>{feature.title}</p>
-                  <p className={styles.highlightText}>{feature.text}</p>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* STATS STRIP */}
+        <div className={styles.statsSection}>
+          <div className="container">
+            <div className={styles.statsGrid}>
+              {STATS.map((stat) => (
+                <div key={stat.label}>
+                  <span className={styles.statValue}>{stat.value}</span>
+                  <span className={styles.statLabel}>{stat.label}</span>
                 </div>
               ))}
             </div>
           </div>
         </div>
-      </section>
 
-      {/* STATS STRIP */}
-      <div className={styles.statsSection}>
-        <div className="container">
-          <div className={styles.statsGrid}>
-            {STATS.map((stat) => (
-              <div key={stat.label}>
-                <span className={styles.statValue}>{stat.value}</span>
-                <span className={styles.statLabel}>{stat.label}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
+        {/* BRAND CLUSTERS */}
+        <section className={styles.brandsSection}>
+          <div className="container">
+            <div className={styles.sectionHeader}>
+              <h2>Портфолио по направления</h2>
+              <p>Пълен цикъл решения за производство и търговия.</p>
+            </div>
 
-      {/* BRAND CLUSTERS */}
-      <section className={styles.brandsSection}>
-        <div className="container">
-          <div className={styles.sectionHeader}>
-            <h2>Портфолио по направления</h2>
-            <p>Пълен цикъл решения за производство и търговия.</p>
-          </div>
+            <div className={styles.brandClusterGrid}>
+              {BRAND_CLUSTERS.map((cluster) => (
+                <div key={cluster.title} className={styles.brandCluster}>
+                  <div className={styles.clusterHeader}>
+                    <div className={styles.clusterInfo}>
+                      <h3>
+                        <span className={styles.clusterIcon}>
+                          {createElement(Icons[cluster.icon])}
+                        </span>
+                        {cluster.title}
+                      </h3>
+                      <p className={styles.clusterDescription}>
+                        {cluster.description}
+                      </p>
+                    </div>
+                  </div>
 
-          <div className={styles.brandClusterGrid}>
-            {BRAND_CLUSTERS.map((cluster) => (
-              <div key={cluster.title} className={styles.brandCluster}>
-                <div className={styles.clusterHeader}>
-                  <div className={styles.clusterInfo}>
-                    <h3>
-                      <span className={styles.clusterIcon}>
-                        <cluster.icon />
-                      </span>
-                      {cluster.title}
-                    </h3>
-                    <p className={styles.clusterDescription}>
-                      {cluster.description}
-                    </p>
+                  <div className={styles.brandList}>
+                    {cluster.brands.map((brand) => (
+                      <div
+                        key={brand.name}
+                        data-card=""
+                        className={styles.brandCard}
+                      >
+                        <div className={styles.brandName}>
+                          <Link
+                            data-primary=""
+                            className="catalog-link"
+                            href={brand.href}
+                          >
+                            {brand.name}
+                          </Link>
+                          <span className={styles.brandBadge}>
+                            {brand.origin}
+                          </span>
+                        </div>
+                        <p className={styles.brandDescription}>
+                          {brand.description}
+                        </p>
+                        {brand.href === "/produkti/gradinski-produkti" && (
+                          <Link className="catalog-link" href="/marki/florovit">
+                            Каталог Florovit
+                          </Link>
+                        )}
+                      </div>
+                    ))}
                   </div>
                 </div>
+              ))}
+            </div>
+          </div>
+        </section>
 
-                <div className={styles.brandList}>
-                  {cluster.brands.map((brand) => (
-                    <div key={brand.name} className={styles.brandCard}>
-                      <div className={styles.brandName}>
-                        {brand.name}
-                        <span className={styles.brandBadge}>
-                          {brand.origin}
-                        </span>
+        {/* PARTNER SECTION */}
+        <section className={styles.partnerSection}>
+          <div className="container">
+            <div className={styles.partnerGrid}>
+              {/* Guarantee Card */}
+              <article className={styles.partnerCard}>
+                <h3>Гаранция за партньори</h3>
+                <p>Когато работите с нас, получавате цялостна подкрепа.</p>
+                <div className={styles.guaranteeList}>
+                  {GUARANTEES.map((item, i) => (
+                    <div key={i} className={styles.guaranteeItem}>
+                      <div className={styles.checkIcon}>
+                        <Icons.Check />
                       </div>
-                      <p className={styles.brandDescription}>
-                        {brand.description}
-                      </p>
+                      <span className={styles.guaranteeText}>{item}</span>
                     </div>
                   ))}
                 </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+              </article>
 
-      {/* PARTNER SECTION */}
-      <section className={styles.partnerSection}>
-        <div className="container">
-          <div className={styles.partnerGrid}>
-            {/* Guarantee Card */}
-            <article className={styles.partnerCard}>
-              <h3>Гаранция за партньори</h3>
-              <p>Когато работите с нас, получавате цялостна подкрепа.</p>
-              <div className={styles.guaranteeList}>
-                {GUARANTEES.map((item, i) => (
-                  <div key={i} className={styles.guaranteeItem}>
-                    <div className={styles.checkIcon}>
-                      <Icons.Check />
+              {/* Process Card */}
+              <article className={styles.partnerCard}>
+                <h3>Как работим?</h3>
+                <p>Процесът ни е създаден да бъде лесен и прозрачен.</p>
+                <div className={styles.processList}>
+                  {PROCESS.map((step, idx) => (
+                    <div key={idx} className={styles.processItem}>
+                      <div className={styles.stepNumber}>{idx + 1}</div>
+                      <div className={styles.processTitle}>{step.title}</div>
+                      <div className={styles.processDesc}>
+                        {step.description}
+                      </div>
                     </div>
-                    <span className={styles.guaranteeText}>{item}</span>
-                  </div>
-                ))}
-              </div>
-            </article>
-
-            {/* Process Card */}
-            <article className={styles.partnerCard}>
-              <h3>Как работим?</h3>
-              <p>Процесът ни е създаден да бъде лесен и прозрачен.</p>
-              <div className={styles.processList}>
-                {PROCESS.map((step, idx) => (
-                  <div key={idx} className={styles.processItem}>
-                    <div className={styles.stepNumber}>{idx + 1}</div>
-                    <div className={styles.processTitle}>{step.title}</div>
-                    <div className={styles.processDesc}>{step.description}</div>
-                  </div>
-                ))}
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      {/* FINAL CTA */}
-      <section className={styles.finalCtaSection}>
-        <div className="container">
-          <div className={styles.finalCtaCard}>
-            <div className={styles.finalCtaContent}>
-              <span className={styles.finalCtaEyebrow}>Готови за работа?</span>
-              <h2>Нека изградим успешен сезон заедно</h2>
-              <p>Свържете се с нас за актуална ценова листа и консултация.</p>
-            </div>
-            <div className={styles.finalCtaActions}>
-              <Link href="/kontakti" className={styles.finalCtaButtonPrimary}>
-                Свържете се с нас
-              </Link>
-              <Link href="/za-nas" className={styles.finalCtaButtonSecondary}>
-                За компанията
-              </Link>
+                  ))}
+                </div>
+              </article>
             </div>
           </div>
-        </div>
-      </section>
-    </div>
+        </section>
+
+        {/* FINAL CTA */}
+        <section className={styles.finalCtaSection}>
+          <div className="container">
+            <div data-card="" className={styles.finalCtaCard}>
+              <div className={styles.finalCtaContent}>
+                <span className={styles.finalCtaEyebrow}>
+                  Готови за работа?
+                </span>
+                <h2>Нека изградим успешен сезон заедно</h2>
+                <p>Свържете се с нас за актуална ценова листа и консултация.</p>
+              </div>
+              <div className={styles.finalCtaActions}>
+                <Link href="/kontakti" data-primary="" className="cta-primary">
+                  Свържете се с нас
+                </Link>
+                <Link href="/za-nas" className="cta-secondary">
+                  За компанията
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </>
   );
 }

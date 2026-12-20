@@ -2,16 +2,31 @@ import Image from "next/image";
 import Link from "next/link";
 import styles from "@styles/components/shared/ProductCard.module.css";
 
-type Props = {
-  name: string;
-  description: string;
-  image?: string;
-  href: string;
-};
+import type { Product } from "@content/types";
 
-export default function ProductCard({ name, description, image, href }: Props) {
+export function ProductGrid({ products }: { products: Product[] }) {
   return (
-    <article className={styles.card}>
+    <div className="grid grid-3">
+      {products.map((product) => (
+        <ProductCard key={product.id} product={product} />
+      ))}
+    </div>
+  );
+}
+
+function ProductCard({ product }: { product: Product }) {
+  const { name, category, id, packaging, images, shortDescription } = product;
+  const href = `/produkti/${category}/${id}`;
+  const image = images[0];
+  const description = packaging
+    ? `${shortDescription} | Опаковки: ${packaging}`
+    : shortDescription;
+  return (
+    <Link
+      href={href}
+      className={styles.card}
+      aria-label={`Виж детайли – ${name}`}
+    >
       {image && (
         <div className={styles.imageWrapper}>
           <Image
@@ -25,15 +40,13 @@ export default function ProductCard({ name, description, image, href }: Props) {
       )}
 
       <div className={styles.content}>
-        <h3 className={styles.title}>{name}</h3>
+        <h2 className={styles.title}>{name}</h2>
         <p className={styles.description}>{description}</p>
 
         <div className={styles.actions}>
-          <Link href={href} className={styles.button}>
-            Виж детайли
-          </Link>
+          <span className={styles.button}>Виж детайли</span>
         </div>
       </div>
-    </article>
+    </Link>
   );
 }

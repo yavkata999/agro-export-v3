@@ -147,7 +147,7 @@
   margin-bottom: 1.5rem;
 }
 
-.highlightCard h3 {
+.highlightCard h2 {
   font-size: 1.25rem;
   margin-bottom: 0.75rem;
   color: var(--color-text);
@@ -366,7 +366,7 @@
 .ctaCard {
   background: var(--color-primary-dark);
   border-radius: var(--radius-xl);
-  padding: 4rem 2rem;
+  padding: clamp(1.25rem, 5vw, 4rem);
   text-align: center;
   color: white;
   position: relative;
@@ -385,13 +385,14 @@
   box-shadow: var(--shadow-xl);
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1100px) {
   .ctaCard {
     display: flex;
     align-items: center;
+    gap: 2rem;
     justify-content: space-between;
     text-align: left;
-    padding: 5rem;
+    padding: 3rem;
   }
 }
 
@@ -411,7 +412,7 @@
 }
 
 .ctaContent h2 {
-  font-size: 2.5rem;
+  font-size: clamp(1.45rem, 5vw, 2.5rem);
   margin-bottom: 1rem;
   color: var(--color-on-primary);
 }
@@ -427,56 +428,25 @@
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  min-width: 200px;
+  min-width: 0;
   margin-top: 2rem;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1100px) {
   .ctaActions {
     margin-top: 0;
     flex-direction: row;
   }
 }
 
-.ctaButtonPrimary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1rem 2rem;
-  border-radius: 99px;
-  background: #fff;
-  /* Deep Green Text for contrast */
-  color: #14532d;
-  font-weight: 700;
-  transition: transform 0.2s, box-shadow 0.2s;
-  text-decoration: none;
-
-  /* ADDED: Forces text to stay on one line */
-  white-space: nowrap;
+@media (max-width: 1099px) {
+  .ctaContent { margin-inline: auto; }
+  .ctaActions { margin: 1.5rem auto 0; max-width: 32rem; }
+}
+@media (min-width: 600px) and (max-width: 1099px) {
+  .ctaActions { flex-direction: row; justify-content: center; }
 }
 
-.ctaButtonPrimary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
-}
-
-.ctaButtonSecondary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1rem 2rem;
-  border-radius: 99px;
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  color: var(--color-on-primary);
-  font-weight: 600;
-  transition: background 0.2s;
-  text-decoration: none;
-
-  /* ADDED: Forces text to stay on one line */
-  white-space: nowrap;
-}
-
-.ctaButtonSecondary:hover {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: var(--color-on-primary);
+@media (max-width: 639px) {
+  .heroTitle { font-size: clamp(1.7rem, 7vw, 2.5rem); }
 }

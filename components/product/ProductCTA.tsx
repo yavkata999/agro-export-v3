@@ -1,3 +1,4 @@
+import { company } from "@content/site";
 import Link from "next/link";
 import styles from "@styles/components/product/ProductCTA.module.css";
 
@@ -24,9 +25,9 @@ export function ProductCTA({ productId }: ProductCTAProps) {
   return (
     <section className={styles.ctaSection}>
       <div className="container">
-        <div className={styles.ctaCard}>
+        <div data-card="" className={styles.ctaCard}>
           {/* CONTENT */}
-          <div className={styles.ctaContent}>
+          <div>
             <span className={styles.overline}>Запитване</span>
             <h2 className={styles.title}>Поискайте индивидуална оферта</h2>
             <p className={styles.text}>
@@ -59,6 +60,7 @@ export function ProductCTA({ productId }: ProductCTAProps) {
           {/* ACTIONS */}
           <div className={styles.actions}>
             <Link
+              data-primary=""
               className={styles.button}
               href={`/kontakti?product=${encodeURIComponent(productId)}`}
             >
@@ -67,8 +69,8 @@ export function ProductCTA({ productId }: ProductCTAProps) {
 
             <p className={styles.contactText}>
               или ни пишете на
-              <Link className={styles.link} href="mailto:agro_export@abv.bg">
-                agro_export@abv.bg
+              <Link className={styles.link} href={"mailto:" + company.email}>
+                {company.email}
               </Link>
             </p>
           </div>

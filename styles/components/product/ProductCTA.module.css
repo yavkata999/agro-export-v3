@@ -12,7 +12,7 @@
   position: relative;
   overflow: hidden;
   box-shadow: var(--shadow-xl);
-  color: #ffffff;
+  color: var(--white);
 
   /* Premium Mesh Gradient */
   background-image: radial-gradient(
@@ -39,10 +39,6 @@
 }
 
 /* --- CONTENT SIDE --- */
-.ctaContent {
-  position: relative;
-  z-index: 2;
-}
 
 .overline {
   font-size: 0.8rem;
@@ -107,7 +103,7 @@
   height: 24px;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.2);
-  color: #ffffff;
+  color: var(--white);
   flex-shrink: 0;
 }
 
@@ -116,8 +112,6 @@
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
-  position: relative;
-  z-index: 2;
 }
 
 @media (min-width: 640px) {
@@ -140,10 +134,10 @@
   justify-content: center;
   padding: 1rem 2.5rem;
   border-radius: 99px;
-  background-color: #ffffff;
+  background-color: var(--white);
 
   /* FIX: Hardcode to Deep Green to ensure readability on White Button */
-  color: #14532d;
+  color: var(--ink-on-white);
 
   font-weight: 700;
   font-size: 1rem;
@@ -155,7 +149,7 @@
 
 .button:hover {
   transform: translateY(-2px);
-  background-color: #f0fdf4;
+  background-color: var(--pale-green);
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
 }
 
@@ -163,7 +157,7 @@
   font-size: 0.95rem;
   /* FIX: Use dynamic contrast color */
   color: var(--color-on-primary);
-  opacity: 0.7;
+  color: color-mix(in srgb, var(--color-on-primary) 85%, transparent);
 }
 
 .link {
@@ -179,5 +173,10 @@
 
 .link:hover {
   /* Slightly brighter or standard white on hover */
-  color: #ffffff;
+  color: var(--white);
+}
+
+@media (max-width: 639px) {
+  .ctaCard { padding: 1.5rem 1rem; }
+  .button { padding-inline: 1rem; text-align: center; }
 }

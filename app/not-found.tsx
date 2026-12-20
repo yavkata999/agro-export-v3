@@ -1,3 +1,10 @@
+export const metadata = {
+  title: "Агро Експорт Импорт ООД | Професионални градински решения",
+  description:
+    "Страницата не е намерена. Върнете се към началото или се свържете с Агро Експорт Импорт.",
+  robots: { index: false },
+};
+
 import Link from "next/link";
 import styles from "@styles/pages/NotFound.module.css";
 

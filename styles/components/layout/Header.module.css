@@ -46,7 +46,7 @@
   display: none;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 960px) {
   .navDesktop {
     display: flex;
     gap: 2rem;
@@ -128,7 +128,7 @@
   color: var(--color-text);
 }
 
-@media (min-width: 768px) {
+@media (min-width: 960px) {
   .hamburger {
     display: none;
   }
@@ -180,8 +180,8 @@
 }
 
 .navMobileWrapperOpen {
-  /* FIX: Increased to cover larger menus if needed */
-  max-height: 100vh;
+  max-height: calc(100dvh - 4.5rem);
+  overflow-y: auto;
   opacity: 1;
 }
 
@@ -205,4 +205,12 @@
   background-color: var(--color-bg-alt);
   color: var(--color-primary);
   font-weight: 600;
+}
+
+@media (min-width: 960px) {
+  .navMobileWrapper { display: none; }
+}
+@media (max-width: 380px) {
+  .logo { font-size: .96rem; }
+  .actions { gap: .25rem; }
 }

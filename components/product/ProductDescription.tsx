@@ -1,10 +1,5 @@
+import type { ProductDownload } from "@content/types";
 import styles from "@styles/components/product/ProductDescription.module.css";
-
-// Define the shape of a download item
-export interface ProductDownload {
-  label: string;
-  url: string;
-}
 
 interface ProductDescriptionProps {
   longDescription?: string;
@@ -71,7 +66,20 @@ export function ProductDescription({
 
         {/* Main Content Body */}
         <div className={styles.body} style={{ whiteSpace: "pre-line" }}>
-          {renderContent(content)}
+          {content.split(/((?:^[•-] .+(?:\n|$))+)/gm).map((part, index) =>
+            /^[•-] /.test(part) ? (
+              <ul key={index} className={styles.bullets}>
+                {part
+                  .trimEnd()
+                  .split("\n")
+                  .map((line, i) => (
+                    <li key={i}>{renderContent(line.slice(2))}</li>
+                  ))}
+              </ul>
+            ) : (
+              <span key={index}>{renderContent(part)}</span>
+            ),
+          )}
         </div>
 
         {/* --- NEW: Downloads Section --- */}

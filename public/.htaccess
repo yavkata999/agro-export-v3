@@ -1,0 +1,46 @@
+# For the domain root. Keep directory listings off even with DirectorySlash Off.
+Options -Indexes -MultiViews
+DirectoryIndex index.html
+DirectorySlash Off
+ErrorDocument 404 /404.html
+RewriteEngine On
+RewriteRule ^torfeni-substrati-za-profesionalisti/?$ /produkti/torfeni-substrati/profesionalisti [R=308,L]
+RewriteRule ^torfeni-substrati-hobi/?$ /produkti/torfeni-substrati/hobi [R=308,L]
+RewriteRule ^trevni-smesi/?$ /produkti/trevni-smesi [R=308,L]
+RewriteRule ^saksii-i-kontejneri-soparco/?$ /produkti/saksii-i-kontejneri-soparco [R=308,L]
+RewriteRule ^rabotni-saksii-i-kontejneri/?$ /produkti/rabotni-saksii-i-kontejneri [R=308,L]
+RewriteRule ^formi-za-razsad-turcziya/?$ /produkti/formi-za-razsad-turcziya [R=308,L]
+RewriteRule ^formi-za-razsad/?$ /produkti/formi-za-razsad [R=308,L]
+RewriteRule ^mrezhi-i-folia/?$ /produkti/mrezhi-i-folia [R=308,L]
+RewriteRule ^perlit-i-vermikulit/?$ /produkti/perlit-i-vermikulit [R=308,L]
+RewriteRule ^gradinski-produkti/?$ /produkti/gradinski-produkti [R=308,L]
+
+# Restrict redirects to local catalogue-style paths. Apache keeps the query string.
+RewriteRule ^index(?:\.html)?/?$ / [R=301,L]
+RewriteRule ^([a-z0-9][a-z0-9./_-]*)/$ /$1 [R=301,L]
+
+# Serve the verification file verbatim. Keep the error document usable internally.
+RewriteRule ^(?:google[a-z0-9]+|404)\.html$ - [END]
+RewriteCond %{THE_REQUEST} "\s/+[^?\s]+\.html(?:[?\s])"
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^([a-z0-9][a-z0-9./_-]*)\.html$ /$1 [R=301,L]
+
+# Check the HTML sibling before testing for a directory, e.g. /produkti.
+RewriteRule ^$ index.html [END]
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^([a-z0-9][a-z0-9./_-]*)$ $1.html [END]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule . - [R=404,L]
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/javascript application/javascript application/xml text/xml application/json image/svg+xml
+</IfModule>
+<IfModule mod_headers.c>
+  # Only fingerprinted assets get immutable caching.
+  <FilesMatch "(?:^|[.-])[a-f0-9]{8,}\.(?:js|css|woff2?)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(?:html|xml|txt)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>

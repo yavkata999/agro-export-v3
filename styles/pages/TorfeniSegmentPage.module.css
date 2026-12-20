@@ -150,3 +150,9 @@
 /* FIX: Removed the manual :global(:root[data-theme="dark"]) overrides 
    because we are now using variables (var(--color-border)) that 
    automatically adjust for dark mode. Cleaner code! */
+
+@media (max-width: 639px) {
+  .header { text-align: left; max-width: 100%; }
+  .title { font-size: clamp(1.6rem, 7vw, 2.45rem); }
+  .introCard, .crossLinkCard { padding: 1.25rem; }
+}

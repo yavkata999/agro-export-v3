@@ -180,7 +180,7 @@
   gap: 2rem;
 }
 
-@media (min-width: 800px) {
+@media (min-width: 960px) {
   .segmentsGrid {
     grid-template-columns: 1fr 1fr;
     align-items: stretch;
@@ -221,16 +221,15 @@
 }
 
 .segmentList {
-  list-style: none;
-  padding: 0;
+  list-style: disc;
+  padding-left: 1.25rem;
   margin: 1rem 0;
   display: grid;
   gap: 0.75rem;
 }
 
 .segmentList li {
-  padding-left: 1rem;
-  border-left: 2px solid var(--color-border);
+  padding-left: .25rem;
   color: var(--color-text-muted);
 }
 
@@ -328,3 +327,11 @@
 
 /* FIX: Removed the manual :global overrides at the bottom.
    Since we used var(--color-border) above, dark mode works automatically. */
+
+.segmentList li::marker { color: var(--color-primary); }
+@media (max-width: 639px) {
+  .title, .sectionTitle { font-size: clamp(1.55rem, 7vw, 2.35rem); }
+  .heroCard, .segmentCard { padding: 1.25rem; }
+  .segmentTitle { font-size: 1.4rem; }
+  .headerCentered { text-align: left; }
+}

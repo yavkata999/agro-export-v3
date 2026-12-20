@@ -2,6 +2,13 @@
    GLOBAL DESIGN TOKENS (PREMIUM TRUSTED THEME)
 ---------------------------------------------- */
 :root {
+  --shadow-soft: var(--shadow-sm);
+  --white: #fff;
+  --ink-on-white: #14532d;
+  --pale-green: #f0fdf4;
+  --success: #059669;
+  --error: #dc2626;
+  --recording: #ef4444;
   /* --- BASE PALETTE (Light Mode) --- */
 
   /* Backgrounds */
@@ -58,7 +65,7 @@
   --shadow-glow: 0 0 0 0 transparent;
 
   /* Typography */
-  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter Variable", system-ui, -apple-system, sans-serif;
 }
 
 /* --- DARK MODE OVERRIDES --- */
@@ -218,4 +225,90 @@ img {
 .button--ghost:hover {
   border-color: var(--color-primary);
   color: var(--color-primary);
+}
+
+/* Paired actions on green callouts */
+.cta-primary, .cta-secondary {
+  padding: 1rem 2rem;
+  border-radius: 99px;
+  text-align: center;
+  text-decoration: none;
+}
+.cta-primary {
+  background: var(--white);
+  color: var(--ink-on-white);
+  font-weight: 700;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.cta-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(0,0,0,.2);
+}
+.cta-secondary {
+  border: 1px solid rgba(255,255,255,.4);
+  color: var(--color-on-primary);
+  font-weight: 600;
+  transition: background 0.2s;
+}
+.cta-secondary:hover {
+  background: rgba(255,255,255,.1);
+  border-color: var(--color-on-primary);
+}
+
+main, footer { overflow-wrap: anywhere; }
+main a, main button { max-width: 100%; }
+.button, .cta-primary, .cta-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 3.25rem;
+}
+.cta-primary, .cta-secondary { min-height: 3.75rem; }
+@media (max-width: 639px) {
+  .container { padding-inline: 1rem; }
+  .section { padding-block: 2.5rem; }
+  .page-header { text-align: left; }
+}
+
+.catalog-link {
+  color: var(--color-primary-dark);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+/* Extend the primary link over the card without nesting other links or buttons.
+   Avoid transforms on the primary link, which would contain the overlay. */
+[data-card] {
+  position: relative;
+  isolation: isolate;
+}
+
+[data-card] a[data-primary] {
+  position: static;
+  transform: none;
+}
+
+[data-card] a[data-primary]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+[data-card] a:not([data-primary]),
+[data-card] [data-control] {
+  position: relative;
+  z-index: 2;
+}
+
+main a:focus-visible,
+[data-card]:has(a[data-primary]:focus-visible) {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+[data-card]:has(a[data-primary]:focus-visible) {
+  outline-offset: -3px;
 }

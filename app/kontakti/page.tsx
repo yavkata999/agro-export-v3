@@ -1,20 +1,15 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@lib/seo";
+import { Breadcrumbs } from "@components/shared/Breadcrumbs";
+import { company, regionalContacts } from "@content/site";
 import Link from "next/link";
 import styles from "@styles/pages/Kontakti.module.css";
 import ContactForm from "@/components/forms/ContactForm";
 
-export const metadata: Metadata = {
-  title: "Контакти | Агро Експорт Импорт - Офис и Дистрибуция",
-  description:
-    "Свържете се с нас за поръчки на едро, дистрибуция и професионални консултации. Централен офис във Варна и национална търговска мрежа.",
-  openGraph: {
-    title: "Контакти | Агро Експорт Импорт ООД",
-    description:
-      "Адрес, телефони и форма за запитване. Свържете се с нашия екип за партньорство.",
-    type: "website",
-    locale: "bg_BG",
-  },
-};
+export const metadata = pageMetadata(
+  "/kontakti",
+  "Контакти | Агро Експорт Импорт – офис и дистрибуция",
+  "Свържете се с нас за поръчки на едро, дистрибуция и професионални консултации. Централен офис във Варна и национална търговска мрежа.",
+);
 
 /* --- ICONS --- */
 const Icons = {
@@ -118,180 +113,181 @@ const Icons = {
   ),
 };
 
-type RegionalContact = {
-  region: string;
-  details: string;
-  phone: string;
-  extra?: string;
-};
-
-const regionalContacts: RegionalContact[] = [
-  {
-    region: "София и съседни области",
-    details: "Продажби и обслужване и доставки до клиенти",
-    phone: "0889 427 439",
-  },
-  {
-    region: "гр. Бяла (Русе)",
-    details: "Бул. Колю Фичето № 25",
-    phone: "0897 963 106",
-  },
-  { region: "Добрич", details: "Агроцентър", phone: "0895 504 930" },
-  { region: "Айтос", details: "Регионален дистрибутор", phone: "0897 963 118" },
-  { region: "Гоце Делчев", details: "Дистрибутор", phone: "0884 553 650" },
-];
-
 export default function KontaktiPage() {
   return (
-    <div className={styles.pageWrapper}>
-      {/* 1. HERO */}
-      <section className={styles.heroSection}>
-        <div className={styles.heroContainer}>
-          <h1 className={styles.heroTitle}>Контакти</h1>
-          <p className={styles.heroText}>
-            Основни контакти за поръчки, дистрибуция и логистика. Работим изцяло
-            с бизнес клиенти – градински центрове, дистрибутори, производители.
-          </p>
-        </div>
-      </section>
-
-      {/* 2. MAIN CONTENT */}
-      <div className="container">
-        <div className={styles.mainSection}>
-          <div className={styles.mainGrid}>
-            {/* LEFT: INFO CARD */}
-            <div className={styles.infoCard}>
-              <h2 className={styles.infoTitle}>Основен офис – Варна</h2>
-              <p className={styles.infoSubtitle}>
-                Използвайте тези контакти за всички търговски запитвания.
-              </p>
-
-              {/* Group 1: Administration */}
-              <div className={styles.contactGroup}>
-                <div className={styles.groupLabel}>
-                  <Icons.Building /> Администрация
-                </div>
-
-                <div className={styles.contactItem}>
-                  <div className={styles.iconWrapper}>
-                    <Icons.Phone />
-                  </div>
-                  <div>
-                    <span className={styles.contactLabel}>Телефон</span>
-                    <Link href="tel:0887609587" className={styles.contactValue}>
-                      0887 609 587
-                    </Link>
-                  </div>
-                </div>
-
-                <div className={styles.contactItem}>
-                  <div className={styles.iconWrapper}>
-                    <Icons.Mail />
-                  </div>
-                  <div>
-                    <span className={styles.contactLabel}>Имейл</span>
-                    <Link
-                      href="mailto:agro_export@abv.bg"
-                      className={styles.contactValue}
-                    >
-                      agro_export@abv.bg
-                    </Link>
-                  </div>
-                </div>
-
-                <div className={styles.contactItem}>
-                  <div className={styles.iconWrapper}>
-                    <Icons.Clock />
-                  </div>
-                  <div>
-                    <span className={styles.contactLabel}>Работно време</span>
-                    <span className={styles.contactValue}>
-                      Пон – Пет: 09:00 – 17:30
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Group 2: Logistics */}
-              <div className={styles.contactGroup}>
-                <div className={styles.groupLabel}>
-                  <Icons.Truck /> Логистика и Склад
-                </div>
-
-                <div className={styles.contactItem}>
-                  <div className={styles.iconWrapper}>
-                    <Icons.Phone />
-                  </div>
-                  <div>
-                    <span className={styles.contactLabel}>Телефон склад</span>
-                    <Link href="tel:0876755443" className={styles.contactValue}>
-                      0876 755 443
-                    </Link>
-                  </div>
-                </div>
-
-                <div className={styles.contactItem}>
-                  <div className={styles.iconWrapper}>
-                    <Icons.MapPin />
-                  </div>
-                  <div>
-                    <span className={styles.contactLabel}>Адрес</span>
-                    <Link
-                      href="https://maps.google.com/?q=Varna+ul+Oreh+2"
-                      target="_blank"
-                      className={styles.contactValue}
-                    >
-                      ул. Орех № 2, Варна
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* RIGHT: FORM CARD */}
-            <div className={styles.formCard}>
-              <div className={styles.formHeader}>
-                <h2>Изпратете запитване</h2>
-                <p>Ще се свържем с вас в рамките на един работен ден.</p>
-              </div>
-
-              {/* 3. Implementation of the ContactForm */}
-              <ContactForm />
-
-              <div className={styles.formFooter}>
-                *Вашите данни са защитени и ще бъдат използвани само за отговор.
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* 3. REGIONAL CONTACTS */}
-        <section className={styles.regionalSection}>
-          <div className={styles.regionalHeader}>
-            <h2>Регионални партньори</h2>
-            <p>
-              Свържете се директно с представител във вашия район за локални
-              доставки.
+    <>
+      <Breadcrumbs path="/kontakti" />
+      <div className={styles.pageWrapper}>
+        {/* 1. HERO */}
+        <section className={styles.heroSection}>
+          <div className={styles.heroContainer}>
+            <h1 className={styles.heroTitle}>Контакти</h1>
+            <p className={styles.heroText}>
+              Основни контакти за поръчки, дистрибуция и логистика. Работим
+              изцяло с бизнес клиенти – градински центрове, дистрибутори,
+              производители.
             </p>
           </div>
+        </section>
 
-          <div className={styles.regionalGrid}>
-            {regionalContacts.map((rc) => (
-              <div key={rc.region} className={styles.regionalCard}>
-                <h3 className={styles.regionName}>{rc.region}</h3>
-                <p className={styles.regionDetails}>{rc.details}</p>
+        {/* 2. MAIN CONTENT */}
+        <div className="container">
+          <div className={styles.mainSection}>
+            <div className={styles.mainGrid}>
+              {/* LEFT: INFO CARD */}
+              <div className={styles.infoCard}>
+                <h2 className={styles.infoTitle}>Основен офис – Варна</h2>
+                <p className={styles.infoSubtitle}>
+                  Използвайте тези контакти за всички търговски запитвания.
+                </p>
 
-                <div className={styles.regionContact}>
-                  <Icons.Phone />
-                  <Link href={`tel:${rc.phone.replace(/\s+/g, "")}`}>
-                    {rc.phone}
-                  </Link>
+                {/* Group 1: Administration */}
+                <div className={styles.contactGroup}>
+                  <div className={styles.groupLabel}>
+                    <Icons.Building /> Администрация
+                  </div>
+
+                  <div data-card="" className={styles.contactItem}>
+                    <div className={styles.iconWrapper}>
+                      <Icons.Phone />
+                    </div>
+                    <div>
+                      <span className={styles.contactLabel}>Телефон</span>
+                      <Link
+                        data-primary=""
+                        href={"tel:" + company.phone.replaceAll(" ", "")}
+                        className={styles.contactValue}
+                      >
+                        {company.phone}
+                      </Link>
+                    </div>
+                  </div>
+
+                  <div data-card="" className={styles.contactItem}>
+                    <div className={styles.iconWrapper}>
+                      <Icons.Mail />
+                    </div>
+                    <div>
+                      <span className={styles.contactLabel}>Имейл</span>
+                      <Link
+                        data-primary=""
+                        href={"mailto:" + company.email}
+                        className={styles.contactValue}
+                      >
+                        {company.email}
+                      </Link>
+                    </div>
+                  </div>
+
+                  <div className={styles.contactItem}>
+                    <div className={styles.iconWrapper}>
+                      <Icons.Clock />
+                    </div>
+                    <div>
+                      <span className={styles.contactLabel}>Работно време</span>
+                      <span className={styles.contactValue}>
+                        {company.hours}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Group 2: Logistics */}
+                <div className={styles.contactGroup}>
+                  <div className={styles.groupLabel}>
+                    <Icons.Truck /> Логистика и Склад
+                  </div>
+
+                  <div data-card="" className={styles.contactItem}>
+                    <div className={styles.iconWrapper}>
+                      <Icons.Phone />
+                    </div>
+                    <div>
+                      <span className={styles.contactLabel}>Телефон склад</span>
+                      <Link
+                        data-primary=""
+                        href={
+                          "tel:" + company.warehousePhone.replaceAll(" ", "")
+                        }
+                        className={styles.contactValue}
+                      >
+                        {company.warehousePhone}
+                      </Link>
+                    </div>
+                  </div>
+
+                  <div data-card="" className={styles.contactItem}>
+                    <div className={styles.iconWrapper}>
+                      <Icons.MapPin />
+                    </div>
+                    <div>
+                      <span className={styles.contactLabel}>Адрес</span>
+                      <Link
+                        data-primary=""
+                        href={company.map}
+                        target="_blank"
+                        className={styles.contactValue}
+                      >
+                        {company.warehouseAddress}
+                      </Link>
+                    </div>
+                  </div>
                 </div>
               </div>
-            ))}
+
+              {/* RIGHT: FORM CARD */}
+              <div className={styles.formCard}>
+                <div className={styles.formHeader}>
+                  <h2>Изпратете запитване</h2>
+                  <p>Ще се свържем с вас в рамките на един работен ден.</p>
+                </div>
+
+                {/* 3. Implementation of the ContactForm */}
+                <ContactForm />
+
+                <div className={styles.formFooter}>
+                  *Вашите данни са защитени и ще бъдат използвани само за
+                  отговор.
+                </div>
+              </div>
+            </div>
           </div>
-        </section>
+
+          {/* 3. REGIONAL CONTACTS */}
+          <section className={styles.regionalSection}>
+            <div className={styles.regionalHeader}>
+              <h2>Регионални партньори</h2>
+              <p>
+                Свържете се директно с представител във вашия район за локални
+                доставки.
+              </p>
+            </div>
+
+            <div className={styles.regionalGrid}>
+              {regionalContacts.map((rc) => (
+                <div
+                  key={rc.region}
+                  data-card=""
+                  className={styles.regionalCard}
+                >
+                  <h3 className={styles.regionName}>{rc.region}</h3>
+                  <p className={styles.regionDetails}>{rc.details}</p>
+
+                  <div className={styles.regionContact}>
+                    <Icons.Phone />
+                    <Link
+                      data-primary=""
+                      href={`tel:${rc.phone.replace(/\s+/g, "")}`}
+                    >
+                      {rc.phone}
+                    </Link>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+        </div>
       </div>
-    </div>
+    </>
   );
 }

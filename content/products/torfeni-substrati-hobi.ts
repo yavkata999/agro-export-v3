@@ -347,6 +347,7 @@ export const torfeniSubstratiHobiProducts: Product[] = [
   {
     id: "torfen-substrat-za-zasajdane-na-grobishtni-parkove",
     category: "torfeni-substrati",
+    seoTitle: "Торфен субстрат за засаждане в гробищни паркове",
     name: "Торфен субстрат за засаждане и аранжиране на гробищни паркове",
     brand: "Durpeta",
     shortDescription:

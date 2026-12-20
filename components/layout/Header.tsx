@@ -2,19 +2,19 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useRef, useSyncExternalStore, useState } from "react";
 import styles from "@styles/components/layout/Header.module.css";
 
-type Theme = "light" | "dark";
+import { NAV_LINKS, company } from "@content/site";
 
-const NAV_LINKS = [
-  { href: "/", label: "Начало" },
-  { href: "/produkti", label: "Продукти" },
-  { href: "/marki", label: "Марки" },
-  { href: "/video", label: "Видео" }, // Uncomment when page is ready
-  { href: "/za-nas", label: "За нас" },
-  { href: "/kontakti", label: "Контакти" },
-];
+function subscribeTheme(notify: () => void) {
+  window.addEventListener("themechange", notify);
+  return () => window.removeEventListener("themechange", notify);
+}
+
+function readTheme() {
+  return document.documentElement.dataset.theme || "light";
+}
 
 /* --- ICONS --- */
 const SunIcon = () => (
@@ -57,30 +57,19 @@ const MoonIcon = () => (
 
 export default function Header() {
   const pathname = usePathname();
-  const [theme, setTheme] = useState<Theme>("light"); // Default to light to match server
+  const menuButton = useRef<HTMLButtonElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
-
-  // 1. Fix Hydration Mismatch: Track if we are on the client
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-    // Read the actual theme from the DOM (set by your layout script)
-    const currentTheme = document.documentElement.dataset.theme as Theme;
-    if (currentTheme) {
-      setTheme(currentTheme);
-    }
-  }, []);
-
-  // Sync theme changes to DOM and LocalStorage
-  useEffect(() => {
-    if (!mounted) return;
-    document.documentElement.dataset.theme = theme;
-    localStorage.setItem("theme", theme);
-  }, [theme, mounted]);
+  const theme = useSyncExternalStore(subscribeTheme, readTheme, () => "light");
 
   const toggleTheme = () => {
-    setTheme((prev) => (prev === "light" ? "dark" : "light"));
+    const next = theme === "light" ? "dark" : "light";
+    document.documentElement.dataset.theme = next;
+    window.dispatchEvent(new Event("themechange"));
+    try {
+      localStorage.setItem("theme", next);
+    } catch {
+      /* Storage disabled */
+    }
   };
 
   const toggleMenu = () => setMenuOpen((prev) => !prev);
@@ -91,7 +80,15 @@ export default function Header() {
   };
 
   return (
-    <header className={styles.header}>
+    <header
+      className={styles.header}
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && menuOpen) {
+          setMenuOpen(false);
+          menuButton.current?.focus();
+        }
+      }}
+    >
       <div className="container">
         <div className={styles.bar}>
           {/* LOGO */}
@@ -100,7 +97,7 @@ export default function Header() {
             className={styles.logo}
             onClick={() => setMenuOpen(false)}
           >
-            Агро Експорт Импорт
+            {company.name}
           </Link>
 
           {/* DESKTOP NAV */}
@@ -127,15 +124,7 @@ export default function Header() {
               onClick={toggleTheme}
               aria-label="Превключване на тема"
             >
-              {mounted ? (
-                theme === "light" ? (
-                  <SunIcon />
-                ) : (
-                  <MoonIcon />
-                )
-              ) : (
-                <SunIcon /> // Default placeholder matching server render
-              )}
+              {theme === "light" ? <SunIcon /> : <MoonIcon />}
             </button>
 
             <button
@@ -144,7 +133,10 @@ export default function Header() {
                 menuOpen ? styles.hamburgerOpen : ""
               }`}
               onClick={toggleMenu}
+              ref={menuButton}
               aria-label="Меню"
+              aria-expanded={menuOpen}
+              aria-controls="mobile-menu"
             >
               <span className={styles.hamburgerLine} />
               <span className={styles.hamburgerLine} />
@@ -156,6 +148,9 @@ export default function Header() {
 
       {/* MOBILE DRAWER */}
       <div
+        id="mobile-menu"
+        inert={!menuOpen}
+        aria-hidden={!menuOpen}
         className={`${styles.navMobileWrapper} ${
           menuOpen ? styles.navMobileWrapperOpen : ""
         }`}

@@ -1,3 +1,4 @@
+import { company } from "@content/site";
 import Link from "next/link";
 import styles from "@styles/components/layout/Footer.module.css";
 
@@ -9,7 +10,7 @@ export default function Footer() {
       <div className="container">
         <div className={styles.content}>
           <p className={styles.copyright}>
-            © {currentYear} Агро Експорт Импорт ООД. Всички права запазени.
+            © {currentYear} {company.fullName}. Всички права запазени.
           </p>
 
           <div className={styles.links}>
