@@ -22,7 +22,7 @@ function ProductCard({ product }: { product: Product }) {
     ? `${shortDescription} | Опаковки: ${packaging}`
     : shortDescription;
   return (
-    <Link href={href} className={styles.card}>
+    <Link prefetch={false} href={href} className={styles.card}>
       {image && (
         <div className={styles.imageWrapper}>
           <Image
@@ -30,7 +30,7 @@ function ProductCard({ product }: { product: Product }) {
             alt=""
             className={styles.image}
             fill
-            sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 100vw"
+            sizes="(min-width: 1200px) 334px, (min-width: 960px) calc(33.34vw - 66px), (min-width: 550px) calc(50vw - 62px), calc(100vw - 66px)"
           />
         </div>
       )}

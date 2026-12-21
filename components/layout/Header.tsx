@@ -93,6 +93,7 @@ export default function Header() {
         <div className={styles.bar}>
           {/* LOGO */}
           <Link
+            prefetch={false}
             href="/"
             className={styles.logo}
             onClick={() => setMenuOpen(false)}
@@ -104,6 +105,7 @@ export default function Header() {
           <nav className={styles.navDesktop}>
             {NAV_LINKS.map((link) => (
               <Link
+                prefetch={false}
                 key={link.href}
                 href={link.href}
                 className={`${styles.navLink} ${
@@ -158,6 +160,7 @@ export default function Header() {
         <nav className={styles.navMobile}>
           {NAV_LINKS.map((link) => (
             <Link
+              prefetch={false}
               key={link.href}
               href={link.href}
               className={`${styles.navMobileLink} ${

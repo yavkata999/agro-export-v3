@@ -209,7 +209,7 @@ export default function ProduktiPage() {
                 const IconComponent = getCategoryIcon(category.slug);
 
                 return (
-                  <Link key={category.slug} href={href} className={styles.card}>
+                  <Link prefetch={false} key={category.slug} href={href} className={styles.card}>
                     <div className={styles.cardHeader}>
                       <div className={styles.iconWrapper}>{IconComponent}</div>
                       <div className={styles.cardArrow}>

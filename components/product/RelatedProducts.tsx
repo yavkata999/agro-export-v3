@@ -52,9 +52,19 @@ export function RelatedProducts({ product }: { product: Product }) {
         <ul className={styles.grid}>
           {related.map((item) => (
             <li key={item.id}>
-              <Link className={styles.card} href={`${href}/${item.id}`}>
+              <Link
+                prefetch={false}
+                className={styles.card}
+                href={`${href}/${item.id}`}
+              >
                 <span className={styles.photo}>
-                  <Image src={item.images[0]} alt="" width={96} height={96} />
+                  <Image
+                    src={item.images[0]}
+                    alt=""
+                    sizes="(min-width: 720px) and (max-width: 1039px) 192px, 84px"
+                    width={96}
+                    height={96}
+                  />
                 </span>
                 <span className={styles.name}>{item.name}</span>
                 <span className={styles.arrow}>

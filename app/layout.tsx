@@ -1,7 +1,7 @@
 import { origin, company } from "@content/site";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import "@fontsource-variable/inter/index.css";
+import "@styles/inter.css";
 import "@styles/globals.css";
 import Header from "@components/layout/Header";
 import Footer from "@components/layout/Footer";

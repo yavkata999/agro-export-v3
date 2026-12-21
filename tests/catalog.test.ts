@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { products } from "../content/products";
 import { categories } from "../content/categories";
+import cloudinary from "../lib/cloudinary";
 import { productSchema, productTitle } from "../lib/seo";
 
 function validSlug(value: string) {
@@ -81,4 +82,14 @@ test("products have stable IDs, valid categories, images and separate prices", (
       );
     } else assert.equal(productSchema(p), null, p.id);
   }
+});
+
+test("Cloudinary resizing preserves the asset path and leaves local files alone", () => {
+  const base = "https://res.cloudinary.com/demo/image/upload/";
+  const asset = "v123/folder/example.png";
+  const resize = (src: string) => cloudinary({ src, width: 384 });
+  const result = resize(base + asset);
+  assert.equal(result, base + "f_auto,q_auto,c_limit,w_384/" + asset);
+  assert.equal(resize(result), result);
+  assert.equal(resize("/logo.png"), "/logo.png");
 });

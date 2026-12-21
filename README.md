@@ -2,6 +2,12 @@
 
 Edit the Bulgarian content locally and upload a single ZIP to cPanel. Node runs on your computer during the build. The host serves HTML, JavaScript, CSS, fonts and navigation data. Product images still come from Cloudinary and linked documents remain on Google Drive.
 
+## Image delivery and navigation
+
+Paste the original versioned Cloudinary image URL into the product data, for example `https://res.cloudinary.com/<cloud>/image/upload/v123/folder/product.png`. Leave transformations out of the saved URL. The static export uses `lib/cloudinary.ts` to generate browser image sizes, automatic format and quality. Links to PDF files and original sharing images stay unchanged. No Cloudinary API credentials or server are needed. New transformations count towards the Cloudinary plan. Verify that new photos load from a private window, including gallery zoom.
+
+When changing the grid, keep `sizes` in the matching image component aligned with the displayed width. Product and category tiles and repeated navigation links fetch their routes on activation to avoid downloading entire catalogues during scrolling. Inter is self-hosted with Latin and Cyrillic ranges in `styles/inter.css`. Check font coverage if you add another language.
+
 ## Returning after a few months
 
 1. Use Node 24 LTS and npm. Open a terminal in the folder containing `package.json`.

@@ -14,12 +14,13 @@ export default function Footer() {
           </p>
 
           <div className={styles.links}>
-            <Link href="/kontakti" className={styles.link}>
+            <Link prefetch={false} href="/kontakti" className={styles.link}>
               Контакти
             </Link>
 
             {/* Essential Legal Link */}
             <Link
+              prefetch={false}
               href="/politika-za-zashtita-na-lichnite-danni"
               className={styles.link}
             >

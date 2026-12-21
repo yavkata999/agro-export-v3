@@ -221,6 +221,7 @@ export default function BrandsPage() {
                           <Link
                             data-primary=""
                             className="catalog-link"
+                            prefetch={false}
                             href={brand.href}
                           >
                             {brand.name}

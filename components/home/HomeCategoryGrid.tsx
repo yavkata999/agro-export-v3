@@ -135,6 +135,7 @@ export default function HomeCategoryGrid() {
 
             return (
               <Link
+                prefetch={false}
                 key={category.slug}
                 href={category.slug}
                 className={styles.card}

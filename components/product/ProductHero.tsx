@@ -96,7 +96,9 @@ export function ProductHero({
                   width={720}
                   height={720}
                   className={styles.heroImage}
-                  priority
+                  sizes="(min-width: 1200px) 528px, (min-width: 960px) calc(52.4vw - 102px), (min-width: 640px) calc(100vw - 114px), calc(100vw - 66px)"
+                  preload
+                  fetchPriority="high"
                 />
               </button>
             </div>
@@ -261,6 +263,7 @@ export function ProductHero({
                   width={1400}
                   height={1400}
                   className={styles.lightboxImage}
+                  sizes="(max-width: 768px) 141vw, (max-width: 1200px) 120vw, 1440px"
                   loading="eager"
                 />
               )}

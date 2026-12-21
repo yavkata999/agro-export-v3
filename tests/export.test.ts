@@ -66,6 +66,19 @@ test("published HTML has unique metadata, valid headings, internal links and vis
       level = next;
     }
     for (const img of page.querySelectorAll("img")) {
+      const src = img.getAttribute("src") || "";
+      assert.ok(!src.startsWith("/_next/image"), path);
+      if (src.startsWith("https://res.cloudinary.com/")) {
+        const candidates = img.getAttribute("srcset")?.split(", ") ?? [];
+        assert.ok(candidates.length >= 2, path + " needs responsive images");
+        for (const candidate of [src, ...candidates]) {
+          assert.match(
+            candidate,
+            /\/upload\/f_auto,q_auto,c_limit,w_\d+\/v\d+\//,
+            path,
+          );
+        }
+      }
       const alt = img.getAttribute("alt");
       if (alt === "") {
         const owner = img.closest("a,button");
