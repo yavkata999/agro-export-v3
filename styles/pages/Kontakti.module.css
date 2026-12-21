@@ -278,7 +278,9 @@
   font-weight: 700;
   font-size: 1rem;
   cursor: pointer;
-  transition: background 0.2s, transform 0.1s;
+  transition:
+    background 0.2s,
+    transform 0.1s;
   margin-top: 1rem;
 }
 
@@ -342,7 +344,10 @@
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   padding: 1.5rem;
-  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+  transition:
+    transform 0.2s,
+    border-color 0.2s,
+    box-shadow 0.2s;
 }
 
 .regionalCard:hover {
@@ -394,4 +399,100 @@
 .regionContact a:hover {
   color: var(--color-primary);
   text-decoration: underline;
+}
+
+.formCard,
+.formGrid,
+.formField,
+.formRow,
+.chosen > span {
+  min-width: 0;
+}
+.formGrid {
+  grid-template-columns: minmax(0, 1fr);
+}
+.formGrid a {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+.formGrid button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+.trap {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.selection {
+  padding: 1rem;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  display: grid;
+  gap: 0.7rem;
+  font-size: 0.9rem;
+}
+.selection .chosen {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  text-decoration: none;
+}
+.chosen img {
+  flex: none;
+  object-fit: contain;
+  background: white;
+  padding: 0.3rem;
+  border-radius: var(--radius-md);
+}
+.chosen small,
+.chosen strong {
+  display: block;
+}
+.chosen small {
+  font-weight: 700;
+  color: var(--color-primary);
+  font-size: 0.76rem;
+}
+.chosen strong {
+  font-size: 1.04rem;
+  line-height: 1.35;
+  margin-block: 0.3rem;
+}
+.chosen:hover strong {
+  text-decoration: underline;
+}
+.selection button {
+  background: none;
+  border: none;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  color: var(--color-text-muted);
+  font: inherit;
+  cursor: pointer;
+  justify-self: start;
+  padding: 0.3rem 0;
+}
+.formGrid .formError,
+.formGrid .formSuccess {
+  color: var(--color-text);
+}
+@media (max-width: 639px) {
+  .formCard {
+    padding: 1.25rem;
+  }
+  .selection {
+    padding: 0.75rem;
+  }
+  .chosen img {
+    width: 56px;
+    height: 64px;
+  }
+  .selection .chosen {
+    gap: 0.65rem;
+  }
 }

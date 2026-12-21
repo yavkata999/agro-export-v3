@@ -195,3 +195,17 @@ test("published HTML has unique metadata, valid headings, internal links and vis
     "Unreachable pages",
   );
 });
+
+test("every product has a matching minimal static inquiry record", () => {
+  for (const p of products) {
+    assert.match(p.id, /^[a-z0-9]+(?:[.-][a-z0-9]+)*$/);
+    assert.deepEqual(JSON.parse(read(`inquiry/${p.id}.json`)), {
+      id: p.id,
+      name: p.name,
+      brand: p.brand,
+      ...(p.packaging !== undefined && { packaging: p.packaging }),
+      image: p.images[0],
+      path: `/produkti/${p.category}/${p.id}`,
+    });
+  }
+});
