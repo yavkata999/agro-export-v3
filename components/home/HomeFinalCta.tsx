@@ -5,7 +5,7 @@ export default function HomeFinalCTA() {
   return (
     <section className={styles.section}>
       <div className="container">
-        <div data-card="" className={styles.ctaCard}>
+        <div className={styles.ctaCard}>
           <div className={styles.content}>
             <h2 className={styles.title}>Планирайте следващия сезон с нас</h2>
             <p className={styles.text}>
@@ -17,7 +17,6 @@ export default function HomeFinalCTA() {
 
           <div className={styles.actions}>
             <Link
-              data-primary=""
               href="/kontakti"
               className={styles.buttonPrimary}
             >

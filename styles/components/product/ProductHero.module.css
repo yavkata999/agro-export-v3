@@ -277,81 +277,112 @@
   margin-top: 1rem;
 }
 
-/* --- LIGHTBOX OVERLAY --- */
-/* (This section is safe because the overlay is always dark) */
+.openImage {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.announcement {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.heroSection button:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: -4px;
+}
+.openImage:focus-visible {
+  position: relative;
+}
+.openImage:focus-visible .heroImage {
+  transform: scale(0.94);
+}
+:global(html):has(.lightboxOverlay[open]) {
+  overflow: hidden;
+}
 .lightboxOverlay {
   position: fixed;
   inset: 0;
-  background-color: rgba(0, 0, 0, 0.85);
-  /* Darker backdrop */
-  backdrop-filter: blur(8px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 100;
-  /* Must be highest */
-  padding: 1rem;
-  animation: fadeIn 0.2s ease-out;
-}
-
-.lightboxContent {
-  position: relative;
-  max-width: min(1200px, 95vw);
-  width: 100%;
+  padding: 0;
+  border: none;
+  margin: auto;
+  width: min(94vw, 1200px, calc(100dvh - 2rem));
+  max-width: none;
+  max-height: 100dvh;
   background: transparent;
-  /* Clean look */
+  color: white;
+}
+.lightboxOverlay::backdrop {
+  background: rgb(0 0 0 / 85%);
+  backdrop-filter: blur(8px);
+}
+.lightboxContent {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1rem;
+  gap: 0.5rem;
+  padding: 0.5rem;
 }
-
 .lightboxClose {
-  position: absolute;
-  top: -3rem;
-  right: 0;
-  border: none;
-  background: rgba(255, 255, 255, 0.1);
+  align-self: flex-end;
+  background: #1e293b;
   color: white;
+  border: 1px solid #94a3b8;
   border-radius: 50%;
-  width: 2.5rem;
-  height: 2.5rem;
-  font-size: 1.5rem;
+  width: 44px;
+  height: 44px;
+  font-size: 1.6rem;
   cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: background 0.2s;
 }
-
-.lightboxClose:hover {
-  background: rgba(255, 255, 255, 0.2);
+.lightboxOverlay button:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 2px;
 }
-
 .lightboxImageFrame {
   position: relative;
-  background: var(--color-bg);
+  border: none;
+  padding: 0;
+  width: 100%;
+  height: calc(100vh - 8rem);
+  height: min(94vw, calc(100dvh - 8rem));
+  background: white;
   border-radius: var(--radius-lg);
   overflow: hidden;
-  max-height: 85vh;
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-  display: flex;
-  align-items: center;
-  justify-content: center;
   cursor: zoom-in;
 }
-
-.lightboxImageFrameZoomed {
-  cursor: zoom-out;
+.zoomViewport {
+  display: block;
+  width: 100%;
+  height: 100%;
   overflow: auto;
+  overscroll-behavior: contain;
 }
-
 .lightboxImage {
+  width: 100%;
+  height: 100%;
   object-fit: contain;
-  max-width: 100%;
-  max-height: 85vh;
 }
-
+.lightboxImageFrame[aria-pressed="true"] {
+  cursor: zoom-out;
+}
+.lightboxImageFrame[aria-pressed="true"] .lightboxImage {
+  width: 150%;
+  height: 150%;
+  max-width: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .heroImage {
+    transition: none;
+  }
+  .heroImage:hover {
+    transform: none;
+  }
+}
 /* Navigation inside lightbox */
 .lightboxNav {
   display: flex;
@@ -363,7 +394,7 @@
 
 .lightboxNav button {
   background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.3);
+  border: 1px solid #94a3b8;
   color: white;
   width: 40px;
   height: 40px;
@@ -380,8 +411,10 @@
 
 .zoomHint {
   position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
   bottom: 1rem;
-  background: rgba(0, 0, 0, 0.6);
+  background: rgba(0, 0, 0, 0.8);
   color: white;
   padding: 0.3rem 0.8rem;
   border-radius: 99px;
@@ -389,19 +422,19 @@
   pointer-events: none;
 }
 
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
+.imageWrapper,
+.heroContent {
+  min-width: 0;
 }
-
-.imageWrapper, .heroContent { min-width: 0; }
 @media (max-width: 639px) {
-  .heroSection { padding: 2rem 0; }
-  .heroCard { padding: 1rem; gap: 1.5rem; }
-  .heroTitle { font-size: clamp(1.4rem, 6vw, 2rem); }
+  .heroSection {
+    padding: 2rem 0;
+  }
+  .heroCard {
+    padding: 1rem;
+    gap: 1.5rem;
+  }
+  .heroTitle {
+    font-size: clamp(1.4rem, 6vw, 2rem);
+  }
 }

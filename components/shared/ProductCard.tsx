@@ -22,16 +22,12 @@ function ProductCard({ product }: { product: Product }) {
     ? `${shortDescription} | Опаковки: ${packaging}`
     : shortDescription;
   return (
-    <Link
-      href={href}
-      className={styles.card}
-      aria-label={`Виж детайли – ${name}`}
-    >
+    <Link href={href} className={styles.card}>
       {image && (
         <div className={styles.imageWrapper}>
           <Image
             src={image}
-            alt={name}
+            alt=""
             className={styles.image}
             fill
             sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 100vw"

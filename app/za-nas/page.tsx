@@ -165,7 +165,7 @@ export default function AboutPage() {
         {/* 6. CTA (Matched to Marki/Video Page) */}
         <section className={styles.ctaSection}>
           <div className="container">
-            <div data-card="" className={styles.ctaCard}>
+            <div className={styles.ctaCard}>
               <div className={styles.ctaContent}>
                 <span className={styles.ctaEyebrow}>ГОТОВИ ЗА РАСТЕЖ?</span>
                 <h2>Търсите надежден доставчик?</h2>
@@ -176,7 +176,7 @@ export default function AboutPage() {
               </div>
 
               <div className={styles.ctaActions}>
-                <Link href="/kontakti" data-primary="" className="cta-primary">
+                <Link href="/kontakti" className="cta-primary">
                   Свържете се с нас
                 </Link>
                 <Link href="/marki" className="cta-secondary">

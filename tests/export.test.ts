@@ -65,8 +65,30 @@ test("published HTML has unique metadata, valid headings, internal links and vis
       assert.ok(next <= level + 1, path + " " + h.text);
       level = next;
     }
-    for (const img of page.querySelectorAll("img"))
-      assert.ok(img.getAttribute("alt")?.trim(), path);
+    for (const img of page.querySelectorAll("img")) {
+      const alt = img.getAttribute("alt");
+      if (alt === "") {
+        const owner = img.closest("a,button");
+        assert.ok(
+          owner &&
+            (owner.text.trim() || owner.getAttribute("aria-label")?.trim()),
+          path,
+        );
+      } else assert.ok(alt?.trim(), path);
+    }
+    for (const heading of page.querySelectorAll("a h2")) {
+      const card = heading.closest("a")!;
+      if (!card.querySelector("img")) continue;
+      assert.equal(card.hasAttribute("aria-label"), false, path);
+      assert.equal(card.querySelector("img")!.getAttribute("alt"), "", path);
+    }
+    assert.equal(
+      page.querySelectorAll(
+        "[data-card] h1, [data-card] a[href^='/kontakti?product=']",
+      ).length,
+      0,
+      path,
+    );
     const schema = page
       .querySelectorAll('script[type="application/ld+json"]')
       .map((s) => JSON.parse(s.rawText));
@@ -113,6 +135,14 @@ test("published HTML has unique metadata, valid headings, internal links and vis
       (p) => path === `/produkti/${p.category}/${p.id}`,
     );
     if (current) {
+      assert.ok(
+        page.querySelector('button[aria-haspopup="dialog"][aria-label] img'),
+        path,
+      );
+      assert.ok(
+        page.querySelector("dialog[aria-label] button[aria-label]"),
+        path,
+      );
       const parent = `/produkti/${current.category}`;
       const others = products.filter(
         (p) => p.category === current.category && p.id !== current.id,

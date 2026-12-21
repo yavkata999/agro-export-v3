@@ -60,7 +60,7 @@ export default function TorfeniProfesionalistiPage() {
           </header>
 
           {/* ---------------- INTRO / TECHNICAL DETAILS CARD ---------------- */}
-          <div data-card="" className={styles.introCard}>
+          <div className={styles.introCard}>
             <div className={styles.introContent}>
               <h2 className={styles.cardTitle}>
                 Стандарти за модерното земеделие
@@ -119,7 +119,7 @@ export default function TorfeniProfesionalistiPage() {
                 </div>
               </div>
 
-              <Link data-primary="" href="/kontakti" className="button">
+              <Link href="/kontakti" className="button">
                 Запитване за оферта
               </Link>
             </div>

@@ -93,7 +93,7 @@ export default function VideoPage() {
 
           {/* --- FINAL CTA (Updated Structure) --- */}
           <section className={styles.ctaSection}>
-            <div data-card="" className={styles.ctaCard}>
+            <div className={styles.ctaCard}>
               <div className={styles.ctaContent}>
                 <span className={styles.ctaEyebrow}>ИМАТЕ ВЪПРОСИ?</span>
                 <h2>Започнете с професионалните решения</h2>
@@ -105,7 +105,7 @@ export default function VideoPage() {
 
               <div className={styles.ctaActions}>
                 {/* Primary Button */}
-                <Link href="/kontakti" data-primary="" className="cta-primary">
+                <Link href="/kontakti" className="cta-primary">
                   Свържете се с нас
                 </Link>
 

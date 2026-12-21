@@ -27,7 +27,7 @@
   /* Text */
   --color-text: #0f172a;
   --color-text-muted: #64748b;
-  --color-text-light: #94a3b8;
+  --color-text-light: #56677e;
 
   /* Brand Colors */
   --color-primary: #15803d; /* Forest Green */
@@ -297,8 +297,7 @@ main a, main button { max-width: 100%; }
   z-index: 1;
 }
 
-[data-card] a:not([data-primary]),
-[data-card] [data-control] {
+[data-card] a:not([data-primary]) {
   position: relative;
   z-index: 2;
 }

@@ -289,7 +289,7 @@ export default function BrandsPage() {
         {/* FINAL CTA */}
         <section className={styles.finalCtaSection}>
           <div className="container">
-            <div data-card="" className={styles.finalCtaCard}>
+            <div className={styles.finalCtaCard}>
               <div className={styles.finalCtaContent}>
                 <span className={styles.finalCtaEyebrow}>
                   Готови за работа?
@@ -298,7 +298,7 @@ export default function BrandsPage() {
                 <p>Свържете се с нас за актуална ценова листа и консултация.</p>
               </div>
               <div className={styles.finalCtaActions}>
-                <Link href="/kontakti" data-primary="" className="cta-primary">
+                <Link href="/kontakti" className="cta-primary">
                   Свържете се с нас
                 </Link>
                 <Link href="/za-nas" className="cta-secondary">

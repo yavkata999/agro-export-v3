@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import styles from "@styles/components/product/ProductHero.module.css";
@@ -32,6 +32,7 @@ export function ProductHero({
   );
 
   const [activeIndex, setActiveIndex] = useState(0);
+  const dialog = useRef<HTMLDialogElement>(null);
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
   const [isZoomed, setIsZoomed] = useState(false);
 
@@ -52,10 +53,10 @@ export function ProductHero({
   return (
     <section className={styles.heroSection}>
       <div className="container">
-        <div data-card="" className={styles.heroCard}>
+        <div className={styles.heroCard}>
           {/* LEFT: IMAGE GALLERY */}
           <div className={styles.imageWrapper}>
-            <div data-control="" className={styles.imageSurface}>
+            <div className={styles.imageSurface}>
               {galleryImages.length > 1 && (
                 <>
                   <button
@@ -78,23 +79,34 @@ export function ProductHero({
                 </>
               )}
 
-              <Image
-                src={galleryImages[activeIndex]}
-                alt={`${name} - изображение ${activeIndex + 1}`}
-                width={720}
-                height={720}
-                className={styles.heroImage}
-                priority
-                onClick={() => {
+              <button
+                type="button"
+                className={styles.openImage}
+                aria-haspopup="dialog"
+                aria-label={`Увеличи изображението на ${name}`}
+                onClick={(event) => {
+                  event.currentTarget.focus({ preventScroll: true });
                   setIsLightboxOpen(true);
-                  setIsZoomed(false);
+                  dialog.current?.showModal();
                 }}
-              />
+              >
+                <Image
+                  src={galleryImages[activeIndex]}
+                  alt={`${name} - изображение ${activeIndex + 1}`}
+                  width={720}
+                  height={720}
+                  className={styles.heroImage}
+                  priority
+                />
+              </button>
             </div>
 
+            <span className={styles.announcement} role="status">
+              Изображение {activeIndex + 1} от {galleryImages.length}
+            </span>
             {/* Thumbnail Strip */}
             {galleryImages.length > 1 && (
-              <div data-control="" className={styles.thumbnailStrip}>
+              <div className={styles.thumbnailStrip}>
                 {galleryImages.map((src, index) => (
                   <button
                     key={src + index}
@@ -106,11 +118,12 @@ export function ProductHero({
                       setActiveIndex(index);
                       setIsZoomed(false);
                     }}
+                    aria-pressed={index === activeIndex}
                     aria-label={`Покажи изображение ${index + 1}`}
                   >
                     <Image
                       src={src}
-                      alt={`${name} миниатюра ${index + 1}`}
+                      alt=""
                       width={96}
                       height={96}
                       className={styles.thumbnailImage}
@@ -174,7 +187,6 @@ export function ProductHero({
 
             <div className={styles.heroActions}>
               <Link
-                data-primary=""
                 className="button"
                 href={`/kontakti?product=${encodeURIComponent(productId)}`}
               >
@@ -188,64 +200,98 @@ export function ProductHero({
         </div>
       </div>
 
-      {/* LIGHTBOX MODAL */}
-      {isLightboxOpen && (
-        <div
-          className={styles.lightboxOverlay}
-          role="dialog"
-          aria-modal="true"
-          onClick={() => {
-            setIsLightboxOpen(false);
-            setIsZoomed(false);
-          }}
-        >
-          <div
-            className={styles.lightboxContent}
-            onClick={(e) => e.stopPropagation()}
+      <dialog
+        ref={dialog}
+        className={styles.lightboxOverlay}
+        aria-label={`Галерия – ${name}`}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) dialog.current?.close();
+        }}
+        onClose={() => {
+          setIsLightboxOpen(false);
+          setIsZoomed(false);
+        }}
+        onKeyDown={(event) => {
+          if (event.key === "Tab") {
+            const buttons = event.currentTarget.querySelectorAll("button");
+            const first = buttons[0];
+            const last = buttons[buttons.length - 1];
+            if (event.target === (event.shiftKey ? first : last)) {
+              event.preventDefault();
+              (event.shiftKey ? last : first).focus();
+            }
+            return;
+          }
+          if (galleryImages.length < 2) return;
+          if (event.key === "ArrowLeft") showPrevious();
+          if (event.key === "ArrowRight") showNext();
+        }}
+      >
+        <div className={styles.lightboxContent}>
+          <button
+            type="button"
+            className={styles.lightboxClose}
+            onClick={() => dialog.current?.close()}
+            aria-label="Затвори"
           >
-            <button
-              className={styles.lightboxClose}
-              onClick={() => setIsLightboxOpen(false)}
-              aria-label="Затвори"
-            >
-              ×
-            </button>
-
-            <div
-              className={`${styles.lightboxImageFrame} ${
-                isZoomed ? styles.lightboxImageFrameZoomed : ""
-              }`}
-              onClick={() => setIsZoomed(!isZoomed)}
-            >
-              <Image
-                src={galleryImages[activeIndex]}
-                alt={`${name} - голям изглед`}
-                width={1400}
-                height={1400}
-                className={styles.lightboxImage}
-                style={
-                  isZoomed
-                    ? { transform: "scale(1.5)", cursor: "zoom-out" }
-                    : {}
-                }
-              />
-              <span className={styles.zoomHint}>
-                {isZoomed ? "Клик за отдалечаване" : "Клик за мащабиране"}
+            ×
+          </button>
+          <button
+            type="button"
+            className={styles.lightboxImageFrame}
+            aria-pressed={isZoomed}
+            onClick={(event) => {
+              const view = event.currentTarget.querySelector("span");
+              if (!isZoomed && view) {
+                requestAnimationFrame(() =>
+                  view.scrollTo(
+                    (view.scrollWidth - view.clientWidth) / 2,
+                    (view.scrollHeight - view.clientHeight) / 2,
+                  ),
+                );
+              }
+              setIsZoomed(!isZoomed);
+            }}
+          >
+            <span className={styles.zoomViewport}>
+              {isLightboxOpen && (
+                <Image
+                  src={galleryImages[activeIndex]}
+                  alt={`${name} - голям изглед`}
+                  width={1400}
+                  height={1400}
+                  className={styles.lightboxImage}
+                  loading="eager"
+                />
+              )}
+            </span>
+            <span className={styles.zoomHint}>
+              {isZoomed ? "Отдалечаване" : "Мащабиране"}
+            </span>
+          </button>
+          {galleryImages.length > 1 && (
+            <div className={styles.lightboxNav}>
+              <button
+                type="button"
+                aria-label="Предишно изображение"
+                onClick={showPrevious}
+              >
+                ‹
+              </button>
+              <span role="status">
+                {activeIndex + 1} / {galleryImages.length}
               </span>
+              <button
+                type="button"
+                aria-label="Следващо изображение"
+                onClick={showNext}
+              >
+                ›
+              </button>
             </div>
-
-            {galleryImages.length > 1 && (
-              <div className={styles.lightboxNav}>
-                <button onClick={showPrevious}>‹</button>
-                <span>
-                  {activeIndex + 1} / {galleryImages.length}
-                </span>
-                <button onClick={showNext}>›</button>
-              </div>
-            )}
-          </div>
+          )}
         </div>
-      )}
+      </dialog>
     </section>
   );
 }

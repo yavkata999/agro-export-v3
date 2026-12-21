@@ -25,7 +25,7 @@ export function ProductCTA({ productId }: ProductCTAProps) {
   return (
     <section className={styles.ctaSection}>
       <div className="container">
-        <div data-card="" className={styles.ctaCard}>
+        <div className={styles.ctaCard}>
           {/* CONTENT */}
           <div>
             <span className={styles.overline}>Запитване</span>
@@ -60,7 +60,6 @@ export function ProductCTA({ productId }: ProductCTAProps) {
           {/* ACTIONS */}
           <div className={styles.actions}>
             <Link
-              data-primary=""
               className={styles.button}
               href={`/kontakti?product=${encodeURIComponent(productId)}`}
             >

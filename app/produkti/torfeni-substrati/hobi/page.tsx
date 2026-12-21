@@ -58,7 +58,7 @@ export default function TorfeniHobiPage() {
           </header>
 
           {/* ---------------- INTRO CARD (Split Layout) ---------------- */}
-          <div data-card="" className={styles.introCard}>
+          <div className={styles.introCard}>
             {/* Left: Text Content */}
             <div className={styles.introContent}>
               <h2 className={styles.cardTitle}>
@@ -70,7 +70,7 @@ export default function TorfeniHobiPage() {
                 употреба, лесни за работа и подходящи за различни видове стайни,
                 балконски и дворни растения.
               </p>
-              <Link data-primary="" href="/kontakti" className="button">
+              <Link href="/kontakti" className="button">
                 Намерете най-близкия партньор
               </Link>
             </div>
